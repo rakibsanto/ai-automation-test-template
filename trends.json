@@ -1,16 +1,6 @@
 {
   "runs": [
     {
-      "run_number": 150,
-      "run_url": "https://github.com/rakibsanto/ai-automation-test-template/actions/runs/38371057676",
-      "timestamp": "2026-10-13T09:27:55.392649Z",
-      "passed": 103,
-      "failed": 78,
-      "total": 181,
-      "bugs": 78,
-      "pass_rate": "56.9%"
-    },
-    {
       "run_number": 151,
       "run_url": "https://github.com/rakibsanto/ai-automation-test-template/actions/runs/38524866538",
       "timestamp": "2026-10-14T07:39:22.743827Z",
@@ -494,6 +484,16 @@
       "run_number": 199,
       "run_url": "https://github.com/rakibsanto/ai-automation-test-template/actions/runs/46713126439",
       "timestamp": "2026-12-01T18:35:32.010359Z",
+      "passed": 8,
+      "failed": 29,
+      "total": 37,
+      "bugs": 29,
+      "pass_rate": "21.6%"
+    },
+    {
+      "run_number": 200,
+      "run_url": "https://github.com/rakibsanto/ai-automation-test-template/actions/runs/46995638583",
+      "timestamp": "2026-12-02T23:46:18.486304Z",
       "passed": 8,
       "failed": 29,
       "total": 37,
@@ -1144,9 +1144,8 @@
     },
     "487f7c99518c": {
       "first_seen_run": 3,
-      "last_seen_run": 199,
+      "last_seen_run": 200,
       "runs_seen": [
-        170,
         171,
         172,
         173,
@@ -1175,7 +1174,8 @@
         196,
         197,
         198,
-        199
+        199,
+        200
       ]
     },
     "027062860020": {
@@ -1324,9 +1324,8 @@
     },
     "455ad8765712": {
       "first_seen_run": 3,
-      "last_seen_run": 199,
+      "last_seen_run": 200,
       "runs_seen": [
-        170,
         171,
         172,
         173,
@@ -1355,7 +1354,8 @@
         196,
         197,
         198,
-        199
+        199,
+        200
       ]
     },
     "9f794e912528": {
@@ -1384,7 +1384,7 @@
     },
     "8051c8d53756": {
       "first_seen_run": 31,
-      "last_seen_run": 199,
+      "last_seen_run": 200,
       "runs_seen": [
         31,
         145,
@@ -1408,7 +1408,8 @@
         196,
         197,
         198,
-        199
+        199,
+        200
       ]
     },
     "76ec7a6b7e83": {
@@ -1478,9 +1479,8 @@
     },
     "465027ea3b23": {
       "first_seen_run": 145,
-      "last_seen_run": 199,
+      "last_seen_run": 200,
       "runs_seen": [
-        145,
         171,
         172,
         173,
@@ -1509,7 +1509,8 @@
         196,
         197,
         198,
-        199
+        199,
+        200
       ]
     },
     "f92887500883": {
