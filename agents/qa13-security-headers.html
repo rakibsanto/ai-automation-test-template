@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>QA Bug Report — 2026-12-10 16:23:47</title>
+<title>QA Bug Report — 2026-12-11 17:33:42</title>
 <style>
 /* ── Reset & base ── */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -590,7 +590,7 @@ tr:hover td{background:#1c2333}
       </div>
     </div>
     <div class="hdr-meta">
-      <div><b>Date:</b> 2026-12-10 16:23:47</div>
+      <div><b>Date:</b> 2026-12-11 17:33:42</div>
       <div><b>Target:</b> </div>
       <div><b>AI Model:</b> unknown (local · no API key)</div>
       <div><b>Browser:</b> Chromium (headless)</div>
@@ -654,7 +654,7 @@ tr:hover td{background:#1c2333}
     <span class="badge CRITICAL">CRITICAL</span>
     <span class="badge P0">P0</span>
     <span class="cluster-count">7× affected</span>
-    <span class="recurrence-badge">30× consecutive runs</span>
+    
   </div>
   <div class="cluster-title">Uncategorized failure</div>
   <div class="cluster-tickets"><a href="#QA-13 -001" class="cluster-bug-link">QA-13 -001</a> <a href="#QA-13 -002" class="cluster-bug-link">QA-13 -002</a> <a href="#QA-13 -003" class="cluster-bug-link">QA-13 -003</a> <a href="#QA-13 -004" class="cluster-bug-link">QA-13 -004</a> <a href="#QA-13 -005" class="cluster-bug-link">QA-13 -005</a> <a href="#QA-13 -006" class="cluster-bug-link">QA-13 -006</a> <a href="#QA-13 -007" class="cluster-bug-link">QA-13 -007</a></div>
@@ -705,8 +705,8 @@ tr:hover td{background:#1c2333}
       <div class="bug-meta">
         <span>🔗 <a href="" target="_blank"></a></span>
         <span>🧪 <code>test_qa13_strict_transport_security_present</code></span>
-        <span>🕐 2026-12-10 16:23:47</span>
-        <span>⏱ 15.01s</span>
+        <span>🕐 2026-12-11 17:33:42</span>
+        <span>⏱ 15.02s</span>
         
         
       </div>
@@ -743,7 +743,7 @@ tr:hover td{background:#1c2333}
     <div>Browser automation error (TimeoutError): APIRequestContext.get: Timeout 15000ms exceeded.
 Call log:
   - → GET https://dev.prowhats.com/en
-    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36
+    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36
     - accept: */*
     - accept-encoding: gzip,deflate,br
 tests/test_qa_comprehensive.py:2683: in test_qa13_strict_transport_security_present
@@ -752,29 +752,29 @@ tests/test_qa_comprehensive.py:2683: in test_qa13_strict_transport_security_pres
 tests/test_qa_comprehensive.py:2675: in _get_response_headers
     resp = page.request.get(url, timeout=15000)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py:613: in get
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py:614: in get
     self._sync(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:344: in get
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:342: in get
     return await self.fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:387: in finish
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:394: in finish
     raise e from None
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:352: in finish
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:353: in finish
     result = await zone.run_async(lambda: awaitable)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/utils/zones.py:58: in run_async
     return await func()
            ^^^^^^^^^^^^
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:464: in fetch
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:462: in fetch
     return await self._inner_fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:589: in _inner_fetch
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:587: in _inner_fetch
     result = await self._channel.fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:398: in _mapped
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:410: in _mapped
     return mapper(await awaitable)
                   ^^^^^^^^^^^^^^^
 playwright._impl._errors.TimeoutError: APIRequestContext.get: Timeout 15000ms exceeded.
 Call log:
   - → GET https://dev.prowhats.com/en
-    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36
+    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36
     - accept: */*
     - accept-encoding: gzip,deflate,br</div>
   </div>
@@ -801,7 +801,7 @@ Call log:
 </button>
 <div class="err-body" id="err-1">
   <pre style="margin-top:8px"><strong style="color:var(--c-critical)">E     - → GET https://dev.prowhats.com/en
-E       - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36
+E       - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36
 E       - accept: */*
 E       - accept-encoding: gzip,deflate,br</strong>
 
@@ -811,29 +811,29 @@ tests/test_qa_comprehensive.py:2683: in test_qa13_strict_transport_security_pres
 tests/test_qa_comprehensive.py:2675: in _get_response_headers
     resp = page.request.get(url, timeout=15000)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py:613: in get
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py:614: in get
     self._sync(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:344: in get
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:342: in get
     return await self.fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:387: in finish
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:394: in finish
     raise e from None
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:352: in finish
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:353: in finish
     result = await zone.run_async(lambda: awaitable)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/utils/zones.py:58: in run_async
     return await func()
            ^^^^^^^^^^^^
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:464: in fetch
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:462: in fetch
     return await self._inner_fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:589: in _inner_fetch
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:587: in _inner_fetch
     result = await self._channel.fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:398: in _mapped
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:410: in _mapped
     return mapper(await awaitable)
                   ^^^^^^^^^^^^^^^
 E   playwright._impl._errors.TimeoutError: APIRequestContext.get: Timeout 15000ms exceeded.
 E   Call log:
 E     - → GET https://dev.prowhats.com/en
-E       - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36
+E       - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36
 E       - accept: */*
 E       - accept-encoding: gzip,deflate,br</pre>
 </div>
@@ -860,7 +860,7 @@ E       - accept-encoding: gzip,deflate,br</pre>
       <div class="bug-meta">
         <span>🔗 <a href="" target="_blank"></a></span>
         <span>🧪 <code>test_qa13_x_frame_options_or_csp_frame_ancestors</code></span>
-        <span>🕐 2026-12-10 16:23:47</span>
+        <span>🕐 2026-12-11 17:33:42</span>
         <span>⏱ 15.00s</span>
         
         
@@ -899,7 +899,7 @@ CSP frame-ancestors — verified against the staging site.</div>
     <div>Browser automation error (TimeoutError): APIRequestContext.get: Timeout 15000ms exceeded.
 Call log:
   - → GET https://dev.prowhats.com/en
-    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36
+    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36
     - accept: */*
     - accept-encoding: gzip,deflate,br
 tests/test_qa_comprehensive.py:2700: in test_qa13_x_frame_options_or_csp_frame_ancestors
@@ -908,29 +908,29 @@ tests/test_qa_comprehensive.py:2700: in test_qa13_x_frame_options_or_csp_frame_a
 tests/test_qa_comprehensive.py:2675: in _get_response_headers
     resp = page.request.get(url, timeout=15000)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py:613: in get
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py:614: in get
     self._sync(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:344: in get
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:342: in get
     return await self.fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:387: in finish
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:394: in finish
     raise e from None
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:352: in finish
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:353: in finish
     result = await zone.run_async(lambda: awaitable)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/utils/zones.py:58: in run_async
     return await func()
            ^^^^^^^^^^^^
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:464: in fetch
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:462: in fetch
     return await self._inner_fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:589: in _inner_fetch
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:587: in _inner_fetch
     result = await self._channel.fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:398: in _mapped
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:410: in _mapped
     return mapper(await awaitable)
                   ^^^^^^^^^^^^^^^
 playwright._impl._errors.TimeoutError: APIRequestContext.get: Timeout 15000ms exceeded.
 Call log:
   - → GET https://dev.prowhats.com/en
-    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36
+    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36
     - accept: */*
     - accept-encoding: gzip,deflate,br</div>
   </div>
@@ -957,7 +957,7 @@ Call log:
 </button>
 <div class="err-body" id="err-2">
   <pre style="margin-top:8px"><strong style="color:var(--c-critical)">E     - → GET https://dev.prowhats.com/en
-E       - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36
+E       - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36
 E       - accept: */*
 E       - accept-encoding: gzip,deflate,br</strong>
 
@@ -967,29 +967,29 @@ tests/test_qa_comprehensive.py:2700: in test_qa13_x_frame_options_or_csp_frame_a
 tests/test_qa_comprehensive.py:2675: in _get_response_headers
     resp = page.request.get(url, timeout=15000)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py:613: in get
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py:614: in get
     self._sync(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:344: in get
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:342: in get
     return await self.fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:387: in finish
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:394: in finish
     raise e from None
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:352: in finish
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:353: in finish
     result = await zone.run_async(lambda: awaitable)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/utils/zones.py:58: in run_async
     return await func()
            ^^^^^^^^^^^^
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:464: in fetch
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:462: in fetch
     return await self._inner_fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:589: in _inner_fetch
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:587: in _inner_fetch
     result = await self._channel.fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:398: in _mapped
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:410: in _mapped
     return mapper(await awaitable)
                   ^^^^^^^^^^^^^^^
 E   playwright._impl._errors.TimeoutError: APIRequestContext.get: Timeout 15000ms exceeded.
 E   Call log:
 E     - → GET https://dev.prowhats.com/en
-E       - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36
+E       - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36
 E       - accept: */*
 E       - accept-encoding: gzip,deflate,br</pre>
 </div>
@@ -1016,7 +1016,7 @@ E       - accept-encoding: gzip,deflate,br</pre>
       <div class="bug-meta">
         <span>🔗 <a href="" target="_blank"></a></span>
         <span>🧪 <code>test_qa13_x_content_type_options_nosniff</code></span>
-        <span>🕐 2026-12-10 16:23:47</span>
+        <span>🕐 2026-12-11 17:33:42</span>
         <span>⏱ 15.01s</span>
         
         
@@ -1054,7 +1054,7 @@ E       - accept-encoding: gzip,deflate,br</pre>
     <div>Browser automation error (TimeoutError): APIRequestContext.get: Timeout 15000ms exceeded.
 Call log:
   - → GET https://dev.prowhats.com/en
-    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36
+    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36
     - accept: */*
     - accept-encoding: gzip,deflate,br
 tests/test_qa_comprehensive.py:2712: in test_qa13_x_content_type_options_nosniff
@@ -1063,29 +1063,29 @@ tests/test_qa_comprehensive.py:2712: in test_qa13_x_content_type_options_nosniff
 tests/test_qa_comprehensive.py:2675: in _get_response_headers
     resp = page.request.get(url, timeout=15000)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py:613: in get
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py:614: in get
     self._sync(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:344: in get
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:342: in get
     return await self.fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:387: in finish
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:394: in finish
     raise e from None
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:352: in finish
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:353: in finish
     result = await zone.run_async(lambda: awaitable)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/utils/zones.py:58: in run_async
     return await func()
            ^^^^^^^^^^^^
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:464: in fetch
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:462: in fetch
     return await self._inner_fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:589: in _inner_fetch
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:587: in _inner_fetch
     result = await self._channel.fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:398: in _mapped
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:410: in _mapped
     return mapper(await awaitable)
                   ^^^^^^^^^^^^^^^
 playwright._impl._errors.TimeoutError: APIRequestContext.get: Timeout 15000ms exceeded.
 Call log:
   - → GET https://dev.prowhats.com/en
-    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36
+    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36
     - accept: */*
     - accept-encoding: gzip,deflate,br</div>
   </div>
@@ -1112,7 +1112,7 @@ Call log:
 </button>
 <div class="err-body" id="err-3">
   <pre style="margin-top:8px"><strong style="color:var(--c-critical)">E     - → GET https://dev.prowhats.com/en
-E       - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36
+E       - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36
 E       - accept: */*
 E       - accept-encoding: gzip,deflate,br</strong>
 
@@ -1122,29 +1122,29 @@ tests/test_qa_comprehensive.py:2712: in test_qa13_x_content_type_options_nosniff
 tests/test_qa_comprehensive.py:2675: in _get_response_headers
     resp = page.request.get(url, timeout=15000)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py:613: in get
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py:614: in get
     self._sync(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:344: in get
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:342: in get
     return await self.fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:387: in finish
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:394: in finish
     raise e from None
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:352: in finish
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:353: in finish
     result = await zone.run_async(lambda: awaitable)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/utils/zones.py:58: in run_async
     return await func()
            ^^^^^^^^^^^^
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:464: in fetch
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:462: in fetch
     return await self._inner_fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:589: in _inner_fetch
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:587: in _inner_fetch
     result = await self._channel.fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:398: in _mapped
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:410: in _mapped
     return mapper(await awaitable)
                   ^^^^^^^^^^^^^^^
 E   playwright._impl._errors.TimeoutError: APIRequestContext.get: Timeout 15000ms exceeded.
 E   Call log:
 E     - → GET https://dev.prowhats.com/en
-E       - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36
+E       - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36
 E       - accept: */*
 E       - accept-encoding: gzip,deflate,br</pre>
 </div>
@@ -1171,7 +1171,7 @@ E       - accept-encoding: gzip,deflate,br</pre>
       <div class="bug-meta">
         <span>🔗 <a href="" target="_blank"></a></span>
         <span>🧪 <code>test_qa13_referrer_policy_present</code></span>
-        <span>🕐 2026-12-10 16:23:47</span>
+        <span>🕐 2026-12-11 17:33:42</span>
         <span>⏱ 15.01s</span>
         
         
@@ -1209,7 +1209,7 @@ E       - accept-encoding: gzip,deflate,br</pre>
     <div>Browser automation error (TimeoutError): APIRequestContext.get: Timeout 15000ms exceeded.
 Call log:
   - → GET https://dev.prowhats.com/en
-    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36
+    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36
     - accept: */*
     - accept-encoding: gzip,deflate,br
 tests/test_qa_comprehensive.py:2721: in test_qa13_referrer_policy_present
@@ -1218,29 +1218,29 @@ tests/test_qa_comprehensive.py:2721: in test_qa13_referrer_policy_present
 tests/test_qa_comprehensive.py:2675: in _get_response_headers
     resp = page.request.get(url, timeout=15000)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py:613: in get
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py:614: in get
     self._sync(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:344: in get
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:342: in get
     return await self.fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:387: in finish
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:394: in finish
     raise e from None
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:352: in finish
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:353: in finish
     result = await zone.run_async(lambda: awaitable)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/utils/zones.py:58: in run_async
     return await func()
            ^^^^^^^^^^^^
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:464: in fetch
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:462: in fetch
     return await self._inner_fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:589: in _inner_fetch
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:587: in _inner_fetch
     result = await self._channel.fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:398: in _mapped
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:410: in _mapped
     return mapper(await awaitable)
                   ^^^^^^^^^^^^^^^
 playwright._impl._errors.TimeoutError: APIRequestContext.get: Timeout 15000ms exceeded.
 Call log:
   - → GET https://dev.prowhats.com/en
-    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36
+    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36
     - accept: */*
     - accept-encoding: gzip,deflate,br</div>
   </div>
@@ -1267,7 +1267,7 @@ Call log:
 </button>
 <div class="err-body" id="err-4">
   <pre style="margin-top:8px"><strong style="color:var(--c-critical)">E     - → GET https://dev.prowhats.com/en
-E       - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36
+E       - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36
 E       - accept: */*
 E       - accept-encoding: gzip,deflate,br</strong>
 
@@ -1277,29 +1277,29 @@ tests/test_qa_comprehensive.py:2721: in test_qa13_referrer_policy_present
 tests/test_qa_comprehensive.py:2675: in _get_response_headers
     resp = page.request.get(url, timeout=15000)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py:613: in get
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py:614: in get
     self._sync(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:344: in get
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:342: in get
     return await self.fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:387: in finish
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:394: in finish
     raise e from None
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:352: in finish
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:353: in finish
     result = await zone.run_async(lambda: awaitable)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/utils/zones.py:58: in run_async
     return await func()
            ^^^^^^^^^^^^
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:464: in fetch
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:462: in fetch
     return await self._inner_fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:589: in _inner_fetch
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:587: in _inner_fetch
     result = await self._channel.fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:398: in _mapped
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:410: in _mapped
     return mapper(await awaitable)
                   ^^^^^^^^^^^^^^^
 E   playwright._impl._errors.TimeoutError: APIRequestContext.get: Timeout 15000ms exceeded.
 E   Call log:
 E     - → GET https://dev.prowhats.com/en
-E       - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36
+E       - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36
 E       - accept: */*
 E       - accept-encoding: gzip,deflate,br</pre>
 </div>
@@ -1326,7 +1326,7 @@ E       - accept-encoding: gzip,deflate,br</pre>
       <div class="bug-meta">
         <span>🔗 <a href="" target="_blank"></a></span>
         <span>🧪 <code>test_qa13_content_security_policy_present</code></span>
-        <span>🕐 2026-12-10 16:23:47</span>
+        <span>🕐 2026-12-11 17:33:42</span>
         <span>⏱ 15.01s</span>
         
         
@@ -1364,7 +1364,7 @@ E       - accept-encoding: gzip,deflate,br</pre>
     <div>Browser automation error (TimeoutError): APIRequestContext.get: Timeout 15000ms exceeded.
 Call log:
   - → GET https://dev.prowhats.com/en
-    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36
+    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36
     - accept: */*
     - accept-encoding: gzip,deflate,br
 tests/test_qa_comprehensive.py:2735: in test_qa13_content_security_policy_present
@@ -1373,29 +1373,29 @@ tests/test_qa_comprehensive.py:2735: in test_qa13_content_security_policy_presen
 tests/test_qa_comprehensive.py:2675: in _get_response_headers
     resp = page.request.get(url, timeout=15000)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py:613: in get
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py:614: in get
     self._sync(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:344: in get
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:342: in get
     return await self.fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:387: in finish
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:394: in finish
     raise e from None
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:352: in finish
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:353: in finish
     result = await zone.run_async(lambda: awaitable)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/utils/zones.py:58: in run_async
     return await func()
            ^^^^^^^^^^^^
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:464: in fetch
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:462: in fetch
     return await self._inner_fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:589: in _inner_fetch
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:587: in _inner_fetch
     result = await self._channel.fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:398: in _mapped
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:410: in _mapped
     return mapper(await awaitable)
                   ^^^^^^^^^^^^^^^
 playwright._impl._errors.TimeoutError: APIRequestContext.get: Timeout 15000ms exceeded.
 Call log:
   - → GET https://dev.prowhats.com/en
-    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36
+    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36
     - accept: */*
     - accept-encoding: gzip,deflate,br</div>
   </div>
@@ -1422,7 +1422,7 @@ Call log:
 </button>
 <div class="err-body" id="err-5">
   <pre style="margin-top:8px"><strong style="color:var(--c-critical)">E     - → GET https://dev.prowhats.com/en
-E       - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36
+E       - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36
 E       - accept: */*
 E       - accept-encoding: gzip,deflate,br</strong>
 
@@ -1432,29 +1432,29 @@ tests/test_qa_comprehensive.py:2735: in test_qa13_content_security_policy_presen
 tests/test_qa_comprehensive.py:2675: in _get_response_headers
     resp = page.request.get(url, timeout=15000)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py:613: in get
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py:614: in get
     self._sync(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:344: in get
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:342: in get
     return await self.fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:387: in finish
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:394: in finish
     raise e from None
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:352: in finish
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:353: in finish
     result = await zone.run_async(lambda: awaitable)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/utils/zones.py:58: in run_async
     return await func()
            ^^^^^^^^^^^^
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:464: in fetch
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:462: in fetch
     return await self._inner_fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:589: in _inner_fetch
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:587: in _inner_fetch
     result = await self._channel.fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:398: in _mapped
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:410: in _mapped
     return mapper(await awaitable)
                   ^^^^^^^^^^^^^^^
 E   playwright._impl._errors.TimeoutError: APIRequestContext.get: Timeout 15000ms exceeded.
 E   Call log:
 E     - → GET https://dev.prowhats.com/en
-E       - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36
+E       - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36
 E       - accept: */*
 E       - accept-encoding: gzip,deflate,br</pre>
 </div>
@@ -1481,7 +1481,7 @@ E       - accept-encoding: gzip,deflate,br</pre>
       <div class="bug-meta">
         <span>🔗 <a href="" target="_blank"></a></span>
         <span>🧪 <code>test_qa13_permissions_policy_present</code></span>
-        <span>🕐 2026-12-10 16:23:47</span>
+        <span>🕐 2026-12-11 17:33:42</span>
         <span>⏱ 15.01s</span>
         
         
@@ -1520,7 +1520,7 @@ Optional but recommended — soft skip if missing — verified against the stagi
     <div>Browser automation error (TimeoutError): APIRequestContext.get: Timeout 15000ms exceeded.
 Call log:
   - → GET https://dev.prowhats.com/en
-    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36
+    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36
     - accept: */*
     - accept-encoding: gzip,deflate,br
 tests/test_qa_comprehensive.py:2754: in test_qa13_permissions_policy_present
@@ -1529,29 +1529,29 @@ tests/test_qa_comprehensive.py:2754: in test_qa13_permissions_policy_present
 tests/test_qa_comprehensive.py:2675: in _get_response_headers
     resp = page.request.get(url, timeout=15000)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py:613: in get
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py:614: in get
     self._sync(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:344: in get
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:342: in get
     return await self.fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:387: in finish
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:394: in finish
     raise e from None
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:352: in finish
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:353: in finish
     result = await zone.run_async(lambda: awaitable)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/utils/zones.py:58: in run_async
     return await func()
            ^^^^^^^^^^^^
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:464: in fetch
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:462: in fetch
     return await self._inner_fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:589: in _inner_fetch
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:587: in _inner_fetch
     result = await self._channel.fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:398: in _mapped
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:410: in _mapped
     return mapper(await awaitable)
                   ^^^^^^^^^^^^^^^
 playwright._impl._errors.TimeoutError: APIRequestContext.get: Timeout 15000ms exceeded.
 Call log:
   - → GET https://dev.prowhats.com/en
-    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36
+    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36
     - accept: */*
     - accept-encoding: gzip,deflate,br</div>
   </div>
@@ -1578,7 +1578,7 @@ Call log:
 </button>
 <div class="err-body" id="err-6">
   <pre style="margin-top:8px"><strong style="color:var(--c-critical)">E     - → GET https://dev.prowhats.com/en
-E       - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36
+E       - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36
 E       - accept: */*
 E       - accept-encoding: gzip,deflate,br</strong>
 
@@ -1588,29 +1588,29 @@ tests/test_qa_comprehensive.py:2754: in test_qa13_permissions_policy_present
 tests/test_qa_comprehensive.py:2675: in _get_response_headers
     resp = page.request.get(url, timeout=15000)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py:613: in get
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py:614: in get
     self._sync(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:344: in get
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:342: in get
     return await self.fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:387: in finish
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:394: in finish
     raise e from None
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:352: in finish
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:353: in finish
     result = await zone.run_async(lambda: awaitable)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/utils/zones.py:58: in run_async
     return await func()
            ^^^^^^^^^^^^
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:464: in fetch
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:462: in fetch
     return await self._inner_fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:589: in _inner_fetch
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:587: in _inner_fetch
     result = await self._channel.fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:398: in _mapped
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:410: in _mapped
     return mapper(await awaitable)
                   ^^^^^^^^^^^^^^^
 E   playwright._impl._errors.TimeoutError: APIRequestContext.get: Timeout 15000ms exceeded.
 E   Call log:
 E     - → GET https://dev.prowhats.com/en
-E       - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36
+E       - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36
 E       - accept: */*
 E       - accept-encoding: gzip,deflate,br</pre>
 </div>
@@ -1637,7 +1637,7 @@ E       - accept-encoding: gzip,deflate,br</pre>
       <div class="bug-meta">
         <span>🔗 <a href="" target="_blank"></a></span>
         <span>🧪 <code>test_qa13_no_server_version_disclosure</code></span>
-        <span>🕐 2026-12-10 16:23:47</span>
+        <span>🕐 2026-12-11 17:33:42</span>
         <span>⏱ 15.01s</span>
         
         
@@ -1676,7 +1676,7 @@ E       - accept-encoding: gzip,deflate,br</pre>
     <div>Browser automation error (TimeoutError): APIRequestContext.get: Timeout 15000ms exceeded.
 Call log:
   - → GET https://dev.prowhats.com/en
-    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36
+    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36
     - accept: */*
     - accept-encoding: gzip,deflate,br
 tests/test_qa_comprehensive.py:2763: in test_qa13_no_server_version_disclosure
@@ -1685,29 +1685,29 @@ tests/test_qa_comprehensive.py:2763: in test_qa13_no_server_version_disclosure
 tests/test_qa_comprehensive.py:2675: in _get_response_headers
     resp = page.request.get(url, timeout=15000)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py:613: in get
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py:614: in get
     self._sync(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:344: in get
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:342: in get
     return await self.fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:387: in finish
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:394: in finish
     raise e from None
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:352: in finish
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:353: in finish
     result = await zone.run_async(lambda: awaitable)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/utils/zones.py:58: in run_async
     return await func()
            ^^^^^^^^^^^^
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:464: in fetch
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:462: in fetch
     return await self._inner_fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:589: in _inner_fetch
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:587: in _inner_fetch
     result = await self._channel.fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:398: in _mapped
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:410: in _mapped
     return mapper(await awaitable)
                   ^^^^^^^^^^^^^^^
 playwright._impl._errors.TimeoutError: APIRequestContext.get: Timeout 15000ms exceeded.
 Call log:
   - → GET https://dev.prowhats.com/en
-    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36
+    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36
     - accept: */*
     - accept-encoding: gzip,deflate,br</div>
   </div>
@@ -1734,7 +1734,7 @@ Call log:
 </button>
 <div class="err-body" id="err-7">
   <pre style="margin-top:8px"><strong style="color:var(--c-critical)">E     - → GET https://dev.prowhats.com/en
-E       - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36
+E       - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36
 E       - accept: */*
 E       - accept-encoding: gzip,deflate,br</strong>
 
@@ -1744,29 +1744,29 @@ tests/test_qa_comprehensive.py:2763: in test_qa13_no_server_version_disclosure
 tests/test_qa_comprehensive.py:2675: in _get_response_headers
     resp = page.request.get(url, timeout=15000)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py:613: in get
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py:614: in get
     self._sync(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:344: in get
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:342: in get
     return await self.fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:387: in finish
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:394: in finish
     raise e from None
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:352: in finish
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:353: in finish
     result = await zone.run_async(lambda: awaitable)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/utils/zones.py:58: in run_async
     return await func()
            ^^^^^^^^^^^^
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:464: in fetch
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:462: in fetch
     return await self._inner_fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:589: in _inner_fetch
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:587: in _inner_fetch
     result = await self._channel.fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:398: in _mapped
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:410: in _mapped
     return mapper(await awaitable)
                   ^^^^^^^^^^^^^^^
 E   playwright._impl._errors.TimeoutError: APIRequestContext.get: Timeout 15000ms exceeded.
 E   Call log:
 E     - → GET https://dev.prowhats.com/en
-E       - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36
+E       - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36
 E       - accept: */*
 E       - accept-encoding: gzip,deflate,br</pre>
 </div>
@@ -1840,7 +1840,7 @@ E       - accept-encoding: gzip,deflate,br</pre>
     <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">HSTS header must be present on HTTPS responses (forces TLS).</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">—</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa13_strict_transport_security_present</code></span></div><div class="td-row"><span class="td-lbl exp">Expected:</span><span class="td-val">HSTS header must be present on HTTPS responses (forces TLS).</span></div><div class="td-row"><span class="td-lbl act">What happened:</span><span class="td-val">Browser automation error (TimeoutError): APIRequestContext.get: Timeout 15000ms exceeded.
 Call log:
   - → GET https://dev.prowhats.com/en
-    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36
+    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36
     - accept: */*
     - accept-encoding: gzip,deflate,br
 tests/test_qa_comprehensive.py:2683: in test_qa13_strict_transport_security_present
@@ -1849,29 +1849,29 @@ tests/test_qa_comprehensive.py:2683: in test_qa13_strict_transport_security_pres
 tests/test_qa_comprehensive.py:2675: in _get_response_headers
     resp = page.request.get(url, timeout=15000)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py:613: in get
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py:614: in get
     self._sync(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:344: in get
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:342: in get
     return await self.fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:387: in finish
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:394: in finish
     raise e from None
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:352: in finish
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:353: in finish
     result = await zone.run_async(lambda: awaitable)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/utils/zones.py:58: in run_async
     return await func()
            ^^^^^^^^^^^^
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:464: in fetch
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:462: in fetch
     return await self._inner_fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:589: in _inner_fetch
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:587: in _inner_fetch
     result = await self._channel.fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:398: in _mapped
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:410: in _mapped
     return mapper(await awaitable)
                   ^^^^^^^^^^^^^^^
 playwright._impl._errors.TimeoutError: APIRequestContext.get: Timeout 15000ms exceeded.
 Call log:
   - → GET https://dev.prowhats.com/en
-    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36
+    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36
     - accept: */*
     - accept-encoding: gzip,deflate,br</span></div><div class="td-row"><span class="td-lbl">Bug ticket:</span><span class="td-val"><a href="#QA-13 -001">QA-13 -001</a> — see full details below</span></div>
   </div>
@@ -1889,7 +1889,7 @@ Call log:
 CSP frame-ancestors.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">—</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa13_x_frame_options_or_csp_frame_ancestors</code></span></div><div class="td-row"><span class="td-lbl exp">Expected:</span><span class="td-val">Must protect against clickjacking via X-Frame-Options OR</span></div><div class="td-row"><span class="td-lbl act">What happened:</span><span class="td-val">Browser automation error (TimeoutError): APIRequestContext.get: Timeout 15000ms exceeded.
 Call log:
   - → GET https://dev.prowhats.com/en
-    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36
+    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36
     - accept: */*
     - accept-encoding: gzip,deflate,br
 tests/test_qa_comprehensive.py:2700: in test_qa13_x_frame_options_or_csp_frame_ancestors
@@ -1898,29 +1898,29 @@ tests/test_qa_comprehensive.py:2700: in test_qa13_x_frame_options_or_csp_frame_a
 tests/test_qa_comprehensive.py:2675: in _get_response_headers
     resp = page.request.get(url, timeout=15000)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py:613: in get
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py:614: in get
     self._sync(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:344: in get
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:342: in get
     return await self.fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:387: in finish
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:394: in finish
     raise e from None
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:352: in finish
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:353: in finish
     result = await zone.run_async(lambda: awaitable)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/utils/zones.py:58: in run_async
     return await func()
            ^^^^^^^^^^^^
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:464: in fetch
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:462: in fetch
     return await self._inner_fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:589: in _inner_fetch
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:587: in _inner_fetch
     result = await self._channel.fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:398: in _mapped
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:410: in _mapped
     return mapper(await awaitable)
                   ^^^^^^^^^^^^^^^
 playwright._impl._errors.TimeoutError: APIRequestContext.get: Timeout 15000ms exceeded.
 Call log:
   - → GET https://dev.prowhats.com/en
-    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36
+    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36
     - accept: */*
     - accept-encoding: gzip,deflate,br</span></div><div class="td-row"><span class="td-lbl">Bug ticket:</span><span class="td-val"><a href="#QA-13 -002">QA-13 -002</a> — see full details below</span></div>
   </div>
@@ -1937,7 +1937,7 @@ Call log:
     <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">X-Content-Type-Options: nosniff prevents MIME-sniffing attacks.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">—</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa13_x_content_type_options_nosniff</code></span></div><div class="td-row"><span class="td-lbl exp">Expected:</span><span class="td-val">X-Content-Type-Options: nosniff prevents MIME-sniffing attacks.</span></div><div class="td-row"><span class="td-lbl act">What happened:</span><span class="td-val">Browser automation error (TimeoutError): APIRequestContext.get: Timeout 15000ms exceeded.
 Call log:
   - → GET https://dev.prowhats.com/en
-    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36
+    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36
     - accept: */*
     - accept-encoding: gzip,deflate,br
 tests/test_qa_comprehensive.py:2712: in test_qa13_x_content_type_options_nosniff
@@ -1946,29 +1946,29 @@ tests/test_qa_comprehensive.py:2712: in test_qa13_x_content_type_options_nosniff
 tests/test_qa_comprehensive.py:2675: in _get_response_headers
     resp = page.request.get(url, timeout=15000)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py:613: in get
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py:614: in get
     self._sync(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:344: in get
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:342: in get
     return await self.fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:387: in finish
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:394: in finish
     raise e from None
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:352: in finish
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:353: in finish
     result = await zone.run_async(lambda: awaitable)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/utils/zones.py:58: in run_async
     return await func()
            ^^^^^^^^^^^^
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:464: in fetch
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:462: in fetch
     return await self._inner_fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:589: in _inner_fetch
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:587: in _inner_fetch
     result = await self._channel.fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:398: in _mapped
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:410: in _mapped
     return mapper(await awaitable)
                   ^^^^^^^^^^^^^^^
 playwright._impl._errors.TimeoutError: APIRequestContext.get: Timeout 15000ms exceeded.
 Call log:
   - → GET https://dev.prowhats.com/en
-    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36
+    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36
     - accept: */*
     - accept-encoding: gzip,deflate,br</span></div><div class="td-row"><span class="td-lbl">Bug ticket:</span><span class="td-val"><a href="#QA-13 -003">QA-13 -003</a> — see full details below</span></div>
   </div>
@@ -1985,7 +1985,7 @@ Call log:
     <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Referrer-Policy controls what referrer info is leaked to other sites.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">—</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa13_referrer_policy_present</code></span></div><div class="td-row"><span class="td-lbl exp">Expected:</span><span class="td-val">Referrer-Policy controls what referrer info is leaked to other sites.</span></div><div class="td-row"><span class="td-lbl act">What happened:</span><span class="td-val">Browser automation error (TimeoutError): APIRequestContext.get: Timeout 15000ms exceeded.
 Call log:
   - → GET https://dev.prowhats.com/en
-    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36
+    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36
     - accept: */*
     - accept-encoding: gzip,deflate,br
 tests/test_qa_comprehensive.py:2721: in test_qa13_referrer_policy_present
@@ -1994,29 +1994,29 @@ tests/test_qa_comprehensive.py:2721: in test_qa13_referrer_policy_present
 tests/test_qa_comprehensive.py:2675: in _get_response_headers
     resp = page.request.get(url, timeout=15000)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py:613: in get
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py:614: in get
     self._sync(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:344: in get
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:342: in get
     return await self.fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:387: in finish
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:394: in finish
     raise e from None
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:352: in finish
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:353: in finish
     result = await zone.run_async(lambda: awaitable)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/utils/zones.py:58: in run_async
     return await func()
            ^^^^^^^^^^^^
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:464: in fetch
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:462: in fetch
     return await self._inner_fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:589: in _inner_fetch
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:587: in _inner_fetch
     result = await self._channel.fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:398: in _mapped
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:410: in _mapped
     return mapper(await awaitable)
                   ^^^^^^^^^^^^^^^
 playwright._impl._errors.TimeoutError: APIRequestContext.get: Timeout 15000ms exceeded.
 Call log:
   - → GET https://dev.prowhats.com/en
-    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36
+    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36
     - accept: */*
     - accept-encoding: gzip,deflate,br</span></div><div class="td-row"><span class="td-lbl">Bug ticket:</span><span class="td-val"><a href="#QA-13 -004">QA-13 -004</a> — see full details below</span></div>
   </div>
@@ -2033,7 +2033,7 @@ Call log:
     <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">A Content-Security-Policy header should be set (XSS mitigation).</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">—</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa13_content_security_policy_present</code></span></div><div class="td-row"><span class="td-lbl exp">Expected:</span><span class="td-val">A Content-Security-Policy header should be set (XSS mitigation).</span></div><div class="td-row"><span class="td-lbl act">What happened:</span><span class="td-val">Browser automation error (TimeoutError): APIRequestContext.get: Timeout 15000ms exceeded.
 Call log:
   - → GET https://dev.prowhats.com/en
-    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36
+    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36
     - accept: */*
     - accept-encoding: gzip,deflate,br
 tests/test_qa_comprehensive.py:2735: in test_qa13_content_security_policy_present
@@ -2042,29 +2042,29 @@ tests/test_qa_comprehensive.py:2735: in test_qa13_content_security_policy_presen
 tests/test_qa_comprehensive.py:2675: in _get_response_headers
     resp = page.request.get(url, timeout=15000)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py:613: in get
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py:614: in get
     self._sync(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:344: in get
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:342: in get
     return await self.fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:387: in finish
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:394: in finish
     raise e from None
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:352: in finish
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:353: in finish
     result = await zone.run_async(lambda: awaitable)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/utils/zones.py:58: in run_async
     return await func()
            ^^^^^^^^^^^^
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:464: in fetch
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:462: in fetch
     return await self._inner_fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:589: in _inner_fetch
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:587: in _inner_fetch
     result = await self._channel.fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:398: in _mapped
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:410: in _mapped
     return mapper(await awaitable)
                   ^^^^^^^^^^^^^^^
 playwright._impl._errors.TimeoutError: APIRequestContext.get: Timeout 15000ms exceeded.
 Call log:
   - → GET https://dev.prowhats.com/en
-    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36
+    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36
     - accept: */*
     - accept-encoding: gzip,deflate,br</span></div><div class="td-row"><span class="td-lbl">Bug ticket:</span><span class="td-val"><a href="#QA-13 -005">QA-13 -005</a> — see full details below</span></div>
   </div>
@@ -2082,7 +2082,7 @@ Call log:
 Optional but recommended — soft skip if missing.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">—</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa13_permissions_policy_present</code></span></div><div class="td-row"><span class="td-lbl exp">Expected:</span><span class="td-val">Permissions-Policy restricts powerful APIs (camera, mic, geolocation, etc).</span></div><div class="td-row"><span class="td-lbl act">What happened:</span><span class="td-val">Browser automation error (TimeoutError): APIRequestContext.get: Timeout 15000ms exceeded.
 Call log:
   - → GET https://dev.prowhats.com/en
-    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36
+    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36
     - accept: */*
     - accept-encoding: gzip,deflate,br
 tests/test_qa_comprehensive.py:2754: in test_qa13_permissions_policy_present
@@ -2091,29 +2091,29 @@ tests/test_qa_comprehensive.py:2754: in test_qa13_permissions_policy_present
 tests/test_qa_comprehensive.py:2675: in _get_response_headers
     resp = page.request.get(url, timeout=15000)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py:613: in get
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py:614: in get
     self._sync(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:344: in get
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:342: in get
     return await self.fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:387: in finish
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:394: in finish
     raise e from None
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:352: in finish
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:353: in finish
     result = await zone.run_async(lambda: awaitable)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/utils/zones.py:58: in run_async
     return await func()
            ^^^^^^^^^^^^
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:464: in fetch
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:462: in fetch
     return await self._inner_fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:589: in _inner_fetch
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:587: in _inner_fetch
     result = await self._channel.fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:398: in _mapped
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:410: in _mapped
     return mapper(await awaitable)
                   ^^^^^^^^^^^^^^^
 playwright._impl._errors.TimeoutError: APIRequestContext.get: Timeout 15000ms exceeded.
 Call log:
   - → GET https://dev.prowhats.com/en
-    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36
+    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36
     - accept: */*
     - accept-encoding: gzip,deflate,br</span></div><div class="td-row"><span class="td-lbl">Bug ticket:</span><span class="td-val"><a href="#QA-13 -006">QA-13 -006</a> — see full details below</span></div>
   </div>
@@ -2131,7 +2131,7 @@ Call log:
 (e.g. 'nginx/1.18.0', 'Express') — info-disclosure issue.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">—</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa13_no_server_version_disclosure</code></span></div><div class="td-row"><span class="td-lbl exp">Expected:</span><span class="td-val">Server / X-Powered-By headers should not disclose framework versions</span></div><div class="td-row"><span class="td-lbl act">What happened:</span><span class="td-val">Browser automation error (TimeoutError): APIRequestContext.get: Timeout 15000ms exceeded.
 Call log:
   - → GET https://dev.prowhats.com/en
-    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36
+    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36
     - accept: */*
     - accept-encoding: gzip,deflate,br
 tests/test_qa_comprehensive.py:2763: in test_qa13_no_server_version_disclosure
@@ -2140,29 +2140,29 @@ tests/test_qa_comprehensive.py:2763: in test_qa13_no_server_version_disclosure
 tests/test_qa_comprehensive.py:2675: in _get_response_headers
     resp = page.request.get(url, timeout=15000)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py:613: in get
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py:614: in get
     self._sync(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:344: in get
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:342: in get
     return await self.fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:387: in finish
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:394: in finish
     raise e from None
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:352: in finish
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:353: in finish
     result = await zone.run_async(lambda: awaitable)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/utils/zones.py:58: in run_async
     return await func()
            ^^^^^^^^^^^^
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:464: in fetch
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:462: in fetch
     return await self._inner_fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:589: in _inner_fetch
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/fetch.py:587: in _inner_fetch
     result = await self._channel.fetch(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:398: in _mapped
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:410: in _mapped
     return mapper(await awaitable)
                   ^^^^^^^^^^^^^^^
 playwright._impl._errors.TimeoutError: APIRequestContext.get: Timeout 15000ms exceeded.
 Call log:
   - → GET https://dev.prowhats.com/en
-    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36
+    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36
     - accept: */*
     - accept-encoding: gzip,deflate,br</span></div><div class="td-row"><span class="td-lbl">Bug ticket:</span><span class="td-val"><a href="#QA-13 -007">QA-13 -007</a> — see full details below</span></div>
   </div>
