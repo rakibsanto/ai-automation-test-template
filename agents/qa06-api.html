@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>QA Bug Report — 2026-11-25 11:26:57</title>
+<title>QA Bug Report — 2026-12-16 13:44:34</title>
 <style>
 /* ── Reset & base ── */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -590,7 +590,7 @@ tr:hover td{background:#1c2333}
       </div>
     </div>
     <div class="hdr-meta">
-      <div><b>Date:</b> 2026-11-25 11:26:57</div>
+      <div><b>Date:</b> 2026-12-16 13:44:34</div>
       <div><b>Target:</b> </div>
       <div><b>AI Model:</b> unknown (local · no API key)</div>
       <div><b>Browser:</b> Chromium (headless)</div>
@@ -645,29 +645,19 @@ tr:hover td{background:#1c2333}
 
 <div class="cluster-summary" id="clusters">
   <div class="sec-title" style="margin:24px 0 12px">
-    🎯 Root-Cause Summary <span class="count">3 clusters</span>
+    🎯 Root-Cause Summary <span class="count">2 clusters</span>
   </div>
-  <div class="cluster-headline">4 bug ticket(s) → <strong>3 unique root cause(s)</strong></div>
+  <div class="cluster-headline">4 bug ticket(s) → <strong>2 unique root cause(s)</strong></div>
   <div class="cluster-list">
 <div class="cluster-row">
   <div class="cluster-meta">
     <span class="badge MEDIUM">MEDIUM</span>
     <span class="badge P2">P2</span>
-    <span class="cluster-count">2× affected</span>
+    <span class="cluster-count">3× affected</span>
     <span class="recurrence-badge">30× consecutive runs</span>
   </div>
   <div class="cluster-title">Generic assertion failure</div>
-  <div class="cluster-tickets"><a href="#QA-06 -001" class="cluster-bug-link">QA-06 -001</a> <a href="#QA-06 -003" class="cluster-bug-link">QA-06 -003</a></div>
-</div>
-<div class="cluster-row">
-  <div class="cluster-meta">
-    <span class="badge MEDIUM">MEDIUM</span>
-    <span class="badge P2">P2</span>
-    <span class="cluster-count">1× affected</span>
-    <span class="recurrence-badge">10× consecutive runs</span>
-  </div>
-  <div class="cluster-title">Uncategorized failure</div>
-  <div class="cluster-tickets"><a href="#QA-06 -002" class="cluster-bug-link">QA-06 -002</a></div>
+  <div class="cluster-tickets"><a href="#QA-06 -001" class="cluster-bug-link">QA-06 -001</a> <a href="#QA-06 -002" class="cluster-bug-link">QA-06 -002</a> <a href="#QA-06 -003" class="cluster-bug-link">QA-06 -003</a></div>
 </div>
 <div class="cluster-row">
   <div class="cluster-meta">
@@ -725,8 +715,8 @@ tr:hover td{background:#1c2333}
       <div class="bug-meta">
         <span>🔗 <a href="" target="_blank"></a></span>
         <span>🧪 <code>test_qa06_homepage_returns_2xx</code></span>
-        <span>🕐 2026-11-25 11:26:57</span>
-        <span>⏱ 11.11s</span>
+        <span>🕐 2026-12-16 13:44:34</span>
+        <span>⏱ 1.01s</span>
         
         
       </div>
@@ -760,7 +750,7 @@ tr:hover td{background:#1c2333}
   </div>
   <div class="info-block actual">
     <div class="ib-label">✗ What actually happened</div>
-    <div>Homepage returned HTTP 504</div>
+    <div>Homepage returned HTTP 400</div>
   </div>
 </div>
     
@@ -776,15 +766,15 @@ tr:hover td{background:#1c2333}
 </button>
 <div class="err-body" id="err-1">
   <pre style="margin-top:8px"><strong style="color:var(--c-critical)">    assert resp.status &lt; 300, f&quot;Homepage returned HTTP {resp.status}&quot;
-E   AssertionError: Homepage returned HTTP 504
-E   assert 504 &lt; 300
-E    +  where 504 = &lt;Response url='https://dev.prowhats.com/en' request=&lt;Request url='https://dev.prowhats.com/en' method='GET'&gt;&gt;.status</strong>
+E   AssertionError: Homepage returned HTTP 400
+E   assert 400 &lt; 300
+E    +  where 400 = &lt;Response url='https://dev.prowhats.com/en' request=&lt;Request url='https://dev.prowhats.com/en' method='GET'&gt;&gt;.status</strong>
 
 tests/test_qa_comprehensive.py:1808: in test_qa06_homepage_returns_2xx
     assert resp.status &lt; 300, f&quot;Homepage returned HTTP {resp.status}&quot;
-E   AssertionError: Homepage returned HTTP 504
-E   assert 504 &lt; 300
-E    +  where 504 = &lt;Response url='https://dev.prowhats.com/en' request=&lt;Request url='https://dev.prowhats.com/en' method='GET'&gt;&gt;.status</pre>
+E   AssertionError: Homepage returned HTTP 400
+E   assert 400 &lt; 300
+E    +  where 400 = &lt;Response url='https://dev.prowhats.com/en' request=&lt;Request url='https://dev.prowhats.com/en' method='GET'&gt;&gt;.status</pre>
 </div>
     
     <div style="margin-top:16px"></div>
@@ -805,12 +795,12 @@ E    +  where 504 = &lt;Response url='https://dev.prowhats.com/en' request=&lt;R
         <span class="badge P2">P2</span>
         
       </div>
-      <div class="bug-title">Failed: Test qa06 no 5xx responses during load</div>
+      <div class="bug-title">Failed: Test qa06 content type header present</div>
       <div class="bug-meta">
         <span>🔗 <a href="" target="_blank"></a></span>
-        <span>🧪 <code>test_qa06_no_5xx_responses_during_load</code></span>
-        <span>🕐 2026-11-25 11:26:57</span>
-        <span>⏱ 11.13s</span>
+        <span>🧪 <code>test_qa06_content_type_header_present</code></span>
+        <span>🕐 2026-12-16 13:44:34</span>
+        <span>⏱ 1.01s</span>
         
         
       </div>
@@ -821,7 +811,7 @@ E    +  where 504 = &lt;Response url='https://dev.prowhats.com/en' request=&lt;R
     
 <div class="info-block analysis" style="margin-bottom:16px">
   <div class="ib-label">📋 What this test was checking</div>
-  <div>No network response must be 5xx on full homepage load — verified against the staging site.</div>
+  <div>Homepage HTML response must include Content-Type header — verified against the staging site.</div>
 </div>
     
 <div class="info-block analysis" style="margin-bottom:16px">
@@ -840,11 +830,11 @@ E    +  where 504 = &lt;Response url='https://dev.prowhats.com/en' request=&lt;R
 <div class="two-col">
   <div class="info-block expected">
     <div class="ib-label">✓ What should happen</div>
-    <div>No network response must be 5xx on full homepage load.</div>
+    <div>Homepage HTML response must include Content-Type header.</div>
   </div>
   <div class="info-block actual">
     <div class="ib-label">✗ What actually happened</div>
-    <div>5xx responses: [{'url': 'https://dev.prowhats.com/en', 'status': 504}]</div>
+    <div>Unexpected Content-Type: 'application/json; charset=utf-8'</div>
   </div>
 </div>
     
@@ -859,26 +849,15 @@ E    +  where 504 = &lt;Response url='https://dev.prowhats.com/en' request=&lt;R
   <span style="font-size:11px;color:var(--muted)">AssertionError / Traceback</span>
 </button>
 <div class="err-body" id="err-2">
-  <pre style="margin-top:8px"><strong style="color:var(--c-critical)">E     +         'url': 'https://dev.prowhats.com/en',
-E     +         'status': 504,
-E     +     },
-E     + ]</strong>
+  <pre style="margin-top:8px"><strong style="color:var(--c-critical)">tests/test_qa_comprehensive.py:1824: in test_qa06_content_type_header_present
+    assert &quot;text/html&quot; in ct or &quot;application/xhtml&quot; in ct, (
+E   AssertionError: Unexpected Content-Type: 'application/json; charset=utf-8'
+E   assert ('text/html' in 'application/json; charset=utf-8' or 'application/xhtml' in 'application/json; charset=utf-8')</strong>
 
-tests/test_qa_comprehensive.py:1817: in test_qa06_no_5xx_responses_during_load
-    assert server_errors == [], f&quot;5xx responses: {server_errors[:3]}&quot;
-E   AssertionError: 5xx responses: [{'url': 'https://dev.prowhats.com/en', 'status': 504}]
-E   assert [{'url': 'htt...status': 504}] == []
-E     
-E     Left contains one more item: {'url': 'https://dev.prowhats.com/en', 'status': 504}
-E     
-E     Full diff: (-: missing in left side, +: extra in left side)
-E     - []
-E     + [
-E     +     {
-E     +         'url': 'https://dev.prowhats.com/en',
-E     +         'status': 504,
-E     +     },
-E     + ]</pre>
+tests/test_qa_comprehensive.py:1824: in test_qa06_content_type_header_present
+    assert &quot;text/html&quot; in ct or &quot;application/xhtml&quot; in ct, (
+E   AssertionError: Unexpected Content-Type: 'application/json; charset=utf-8'
+E   assert ('text/html' in 'application/json; charset=utf-8' or 'application/xhtml' in 'application/json; charset=utf-8')</pre>
 </div>
     
     <div style="margin-top:16px"></div>
@@ -903,8 +882,8 @@ E     + ]</pre>
       <div class="bug-meta">
         <span>🔗 <a href="" target="_blank"></a></span>
         <span>🧪 <code>test_qa06_find_tutors_api_returns_data</code></span>
-        <span>🕐 2026-11-25 11:26:57</span>
-        <span>⏱ 12.65s</span>
+        <span>🕐 2026-12-16 13:44:34</span>
+        <span>⏱ 2.54s</span>
         
         
       </div>
@@ -949,14 +928,14 @@ E     + ]</pre>
 <div class="err-body" id="err-3">
   <pre style="margin-top:8px"><strong style="color:var(--c-critical)">    assert len(content) &gt; 100, &quot;Find-tutors page appears empty&quot;
 E   AssertionError: Find-tutors page appears empty
-E   assert 20 &gt; 100
-E    +  where 20 = len('504 Gateway Time-out')</strong>
+E   assert 56 &gt; 100
+E    +  where 56 = len('{&quot;status&quot;:&quot;invalid_request&quot;,&quot;error&quot;:&quot;invalid_saml_host&quot;}')</strong>
 
 tests/test_qa_comprehensive.py:1861: in test_qa06_find_tutors_api_returns_data
     assert len(content) &gt; 100, &quot;Find-tutors page appears empty&quot;
 E   AssertionError: Find-tutors page appears empty
-E   assert 20 &gt; 100
-E    +  where 20 = len('504 Gateway Time-out')</pre>
+E   assert 56 &gt; 100
+E    +  where 56 = len('{&quot;status&quot;:&quot;invalid_request&quot;,&quot;error&quot;:&quot;invalid_saml_host&quot;}')</pre>
 </div>
     
     <div style="margin-top:16px"></div>
@@ -981,7 +960,7 @@ E    +  where 20 = len('504 Gateway Time-out')</pre>
       <div class="bug-meta">
         <span>🔗 <a href="" target="_blank"></a></span>
         <span>🧪 <code>test_qa06_json_responses_are_well_formed</code></span>
-        <span>🕐 2026-11-25 11:26:57</span>
+        <span>🕐 2026-12-16 13:44:34</span>
         <span>⏱ 0.00s</span>
         
         
@@ -1106,22 +1085,22 @@ E   ModuleNotFoundError: No module named 'jsonschema'</pre>
     <span class="t-chip pass">✅ PASSED</span>
     <span class="trow-name">test_qa06_all_requests_use_https</span>
     <span class="trow-params">BASE_URL</span>
-    <span class="trow-dur">11.98s</span>
+    <span class="trow-dur">1.87s</span>
   </summary>
   <div class="trow-details">
-    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Every outbound request on the homepage must use HTTPS.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">11.98s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa06_all_requests_use_https</code></span></div>
+    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Every outbound request on the homepage must use HTTPS.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">1.87s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa06_all_requests_use_https</code></span></div>
   </div>
 </details>
 
 <details class="trow pass">
   <summary>
     <span class="t-chip pass">✅ PASSED</span>
-    <span class="trow-name">test_qa06_content_type_header_present</span>
+    <span class="trow-name">test_qa06_no_5xx_responses_during_load</span>
     <span class="trow-params">BASE_URL</span>
-    <span class="trow-dur">11.08s</span>
+    <span class="trow-dur">1.01s</span>
   </summary>
   <div class="trow-details">
-    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Homepage HTML response must include Content-Type header.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">11.08s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa06_content_type_header_present</code></span></div>
+    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">No network response must be 5xx on full homepage load.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">1.01s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa06_no_5xx_responses_during_load</code></span></div>
   </div>
 </details>
 
@@ -1130,10 +1109,10 @@ E   ModuleNotFoundError: No module named 'jsonschema'</pre>
     <span class="t-chip pass">✅ PASSED</span>
     <span class="trow-name">test_qa06_no_sensitive_headers_exposed</span>
     <span class="trow-params">BASE_URL</span>
-    <span class="trow-dur">11.14s</span>
+    <span class="trow-dur">1.04s</span>
   </summary>
   <div class="trow-details">
-    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Response headers must not expose server technology details.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">11.14s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa06_no_sensitive_headers_exposed</code></span></div>
+    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Response headers must not expose server technology details.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">1.04s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa06_no_sensitive_headers_exposed</code></span></div>
   </div>
 </details>
 
@@ -1142,10 +1121,10 @@ E   ModuleNotFoundError: No module named 'jsonschema'</pre>
     <span class="t-chip pass">✅ PASSED</span>
     <span class="trow-name">test_qa06_api_calls_on_load_are_reasonable</span>
     <span class="trow-params">BASE_URL</span>
-    <span class="trow-dur">12.14s</span>
+    <span class="trow-dur">2.02s</span>
   </summary>
   <div class="trow-details">
-    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Homepage must not make an excessive number of API calls (&gt; 50) on load.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">12.14s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa06_api_calls_on_load_are_reasonable</code></span></div>
+    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Homepage must not make an excessive number of API calls (&gt; 50) on load.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">2.02s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa06_api_calls_on_load_are_reasonable</code></span></div>
   </div>
 </details>
 
@@ -1154,10 +1133,10 @@ E   ModuleNotFoundError: No module named 'jsonschema'</pre>
     <span class="t-chip pass">✅ PASSED</span>
     <span class="trow-name">test_qa06_no_auth_tokens_in_url_params</span>
     <span class="trow-params">BASE_URL</span>
-    <span class="trow-dur">11.14s</span>
+    <span class="trow-dur">1.02s</span>
   </summary>
   <div class="trow-details">
-    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Auth tokens must never appear in URL query parameters.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">11.14s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa06_no_auth_tokens_in_url_params</code></span></div>
+    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Auth tokens must never appear in URL query parameters.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">1.02s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa06_no_auth_tokens_in_url_params</code></span></div>
   </div>
 </details>
 
@@ -1166,10 +1145,10 @@ E   ModuleNotFoundError: No module named 'jsonschema'</pre>
     <span class="t-chip pass">✅ PASSED</span>
     <span class="trow-name">test_qa06_csp_header_present_or_meta</span>
     <span class="trow-params">BASE_URL</span>
-    <span class="trow-dur">11.13s</span>
+    <span class="trow-dur">1.05s</span>
   </summary>
   <div class="trow-details">
-    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Content-Security-Policy should be set (header or meta tag).</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">11.13s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa06_csp_header_present_or_meta</code></span></div>
+    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Content-Security-Policy should be set (header or meta tag).</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">1.05s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa06_csp_header_present_or_meta</code></span></div>
   </div>
 </details>
 
@@ -1178,10 +1157,10 @@ E   ModuleNotFoundError: No module named 'jsonschema'</pre>
     <span class="t-chip pass">✅ PASSED</span>
     <span class="trow-name">test_qa06_find_tutors_no_cors_error</span>
     
-    <span class="trow-dur">11.94s</span>
+    <span class="trow-dur">1.82s</span>
   </summary>
   <div class="trow-details">
-    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Find-tutors page must not log CORS errors in the console.</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">11.94s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa06_find_tutors_no_cors_error</code></span></div>
+    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Find-tutors page must not log CORS errors in the console.</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">1.82s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa06_find_tutors_no_cors_error</code></span></div>
   </div>
 </details>
 
@@ -1193,19 +1172,19 @@ E   ModuleNotFoundError: No module named 'jsonschema'</pre>
     <span class="trow-dur">—</span>
   </summary>
   <div class="trow-details">
-    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Homepage initial response must be 2xx.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">—</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa06_homepage_returns_2xx</code></span></div><div class="td-row"><span class="td-lbl exp">Expected:</span><span class="td-val">Homepage initial response must be 2xx.</span></div><div class="td-row"><span class="td-lbl act">What happened:</span><span class="td-val">Homepage returned HTTP 504</span></div><div class="td-row"><span class="td-lbl">Bug ticket:</span><span class="td-val"><a href="#QA-06 -001">QA-06 -001</a> — see full details below</span></div>
+    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Homepage initial response must be 2xx.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">—</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa06_homepage_returns_2xx</code></span></div><div class="td-row"><span class="td-lbl exp">Expected:</span><span class="td-val">Homepage initial response must be 2xx.</span></div><div class="td-row"><span class="td-lbl act">What happened:</span><span class="td-val">Homepage returned HTTP 400</span></div><div class="td-row"><span class="td-lbl">Bug ticket:</span><span class="td-val"><a href="#QA-06 -001">QA-06 -001</a> — see full details below</span></div>
   </div>
 </details>
 
 <details class="trow fail">
   <summary>
     <span class="t-chip fail">❌ FAILED</span>
-    <span class="trow-name">test_qa06_no_5xx_responses_during_load</span>
+    <span class="trow-name">test_qa06_content_type_header_present</span>
     <span class="trow-params">BASE_URL</span>
     <span class="trow-dur">—</span>
   </summary>
   <div class="trow-details">
-    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">No network response must be 5xx on full homepage load.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">—</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa06_no_5xx_responses_during_load</code></span></div><div class="td-row"><span class="td-lbl exp">Expected:</span><span class="td-val">No network response must be 5xx on full homepage load.</span></div><div class="td-row"><span class="td-lbl act">What happened:</span><span class="td-val">5xx responses: [{'url': 'https://dev.prowhats.com/en', 'status': 504}]</span></div><div class="td-row"><span class="td-lbl">Bug ticket:</span><span class="td-val"><a href="#QA-06 -002">QA-06 -002</a> — see full details below</span></div>
+    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Homepage HTML response must include Content-Type header.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">—</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa06_content_type_header_present</code></span></div><div class="td-row"><span class="td-lbl exp">Expected:</span><span class="td-val">Homepage HTML response must include Content-Type header.</span></div><div class="td-row"><span class="td-lbl act">What happened:</span><span class="td-val">Unexpected Content-Type: 'application/json; charset=utf-8'</span></div><div class="td-row"><span class="td-lbl">Bug ticket:</span><span class="td-val"><a href="#QA-06 -002">QA-06 -002</a> — see full details below</span></div>
   </div>
 </details>
 
