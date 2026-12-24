@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>QA Bug Report — 2026-12-24 08:46:43</title>
+<style>
+/* ── Reset & base ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0d1117;--surface:#161b22;--border:#30363d;--text:#e6edf3;
+  --muted:#8b949e;--c-critical:#f85149;--c-high:#f0883e;
+  --c-medium:#e3b341;--c-low:#58a6ff;--c-pass:#3fb950;
+  --c-critical-bg:#3d0e0e;--c-high-bg:#3d1e0e;
+  --c-medium-bg:#3d2e0e;--c-low-bg:#0e1e3d;
+  --c-pass-bg:#0e2d1a;--radius:10px;--font:'Inter',system-ui,sans-serif
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font);
+     font-size:14px;line-height:1.6;padding:0}
+a{color:var(--c-low);text-decoration:none}
+a:hover{text-decoration:underline}
+code,pre{font-family:'JetBrains Mono','Fira Code',monospace;font-size:12px}
+pre{background:#0d1117;border:1px solid var(--border);border-radius:6px;
+    padding:12px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+
+/* ── Layout ── */
+.wrap{max-width:1100px;margin:0 auto;padding:24px 20px}
+
+/* ── Header ── */
+.hdr{background:linear-gradient(135deg,#1c2333 0%,#161b22 100%);
+     border-bottom:1px solid var(--border);padding:28px 0;margin-bottom:32px}
+.hdr-inner{max-width:1100px;margin:0 auto;padding:0 20px;
+           display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.hdr-left h1{font-size:22px;font-weight:700;letter-spacing:-0.3px}
+.hdr-left h1 span{color:var(--c-critical);}
+.hdr-meta{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);text-align:right}
+.hdr-meta b{color:var(--text)}
+.print-btn{background:#21262d;border:1px solid var(--border);color:var(--text);
+           padding:8px 16px;border-radius:6px;cursor:pointer;font-size:13px;
+           transition:background .15s}
+.print-btn:hover{background:#30363d}
+
+/* ── Stats bar ── */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;
+       margin-bottom:36px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+      padding:18px 16px;
+      /* clickable stat cards */
+      text-decoration:none;color:inherit;display:block;cursor:pointer;
+      transition:transform .12s,border-color .12s,background .12s,box-shadow .12s}
+.stat:hover{border-color:#58a6ff;background:#1c2333;
+            transform:translateY(-2px);box-shadow:0 4px 16px rgba(88,166,255,.12)}
+.stat::after{content:"→";position:absolute;opacity:0;transition:opacity .15s,transform .15s;
+             right:14px;top:14px;color:#58a6ff;font-size:14px;font-weight:700}
+.stat{position:relative}
+.stat:hover::after{opacity:1;transform:translateX(2px)}
+.stat .label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px}
+.stat .val{font-size:34px;font-weight:700;line-height:1}
+.stat.critical .val{color:var(--c-critical)}
+.stat.high     .val{color:var(--c-high)}
+.stat.medium   .val{color:var(--c-medium)}
+.stat.low      .val{color:var(--c-low)}
+.stat.pass     .val{color:var(--c-pass)}
+.stat.fail     .val{color:var(--c-critical)}
+.stat.total    .val{color:#a371f7}
+
+/* ── Filter bar (used above bug list and test list) ── */
+.filter-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;
+            background:var(--surface);border:1px solid var(--border);
+            border-radius:var(--radius);padding:10px 14px;margin-bottom:14px}
+.filter-lbl{font-size:11px;text-transform:uppercase;letter-spacing:.6px;
+            color:var(--muted);font-weight:600;margin-right:6px}
+.fbtn{background:#0d1117;color:var(--muted);border:1px solid var(--border);
+      border-radius:6px;padding:6px 12px;font-size:12px;font-weight:600;
+      cursor:pointer;transition:background .12s,border-color .12s,color .12s}
+.fbtn:hover{background:#1c2333;color:var(--text);border-color:#58a6ff}
+.fbtn.active{background:#1f6feb;color:#fff;border-color:#1f6feb}
+.fbtn-pass.active{background:var(--c-pass);border-color:var(--c-pass)}
+.fbtn-fail.active{background:var(--c-critical);border-color:var(--c-critical)}
+.fbtn-critical.active{background:var(--c-critical);border-color:var(--c-critical)}
+.fbtn-high.active{background:var(--c-high);border-color:var(--c-high)}
+.fbtn-medium.active{background:var(--c-medium);border-color:var(--c-medium);color:#000}
+.fbtn-low.active{background:var(--c-low);border-color:var(--c-low);color:#000}
+.fbtn-search{flex:1;min-width:180px;background:#0d1117;color:var(--text);
+             border:1px solid var(--border);border-radius:6px;padding:6px 12px;
+             font-size:12px;font-family:inherit;outline:none}
+.fbtn-search:focus{border-color:#58a6ff}
+.fbtn-action{background:#0d1117;color:var(--c-low);border:1px solid var(--border);
+             border-radius:6px;padding:6px 10px;font-size:11px;font-weight:600;
+             cursor:pointer;transition:background .12s,color .12s}
+.fbtn-action:hover{background:#1c2333;color:var(--text)}
+
+/* When filter is active, hide non-matching items via attribute selectors */
+.bug-card[data-hidden="1"]{display:none}
+.spec-blk[data-hidden="1"]{display:none}
+.trow[data-hidden="1"]{display:none}
+
+/* ── Root-cause cluster summary banner ──────────────────────────────────── */
+.cluster-summary{margin:24px 0 16px}
+.cluster-headline{font-size:14px;color:var(--muted);margin-bottom:14px}
+.cluster-headline strong{color:#a371f7}
+.cluster-list{display:flex;flex-direction:column;gap:8px}
+.cluster-row{background:var(--surface);border:1px solid var(--border);
+             border-radius:8px;padding:14px 18px;
+             display:grid;grid-template-columns:auto 1fr auto;
+             gap:14px;align-items:center}
+.cluster-row:hover{border-color:#58a6ff}
+.cluster-meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.cluster-count{font-size:11px;color:var(--muted);background:#0d1117;
+               border:1px solid var(--border);border-radius:4px;
+               padding:3px 8px;font-weight:600}
+.cluster-title{font-size:13px;color:var(--text);font-weight:600}
+.cluster-tickets{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;
+                 max-width:300px}
+.cluster-bug-link{font-size:10px;font-family:'SF Mono',monospace;color:#58a6ff;
+                  text-decoration:none;background:#0d1117;border:1px solid var(--border);
+                  padding:2px 6px;border-radius:4px}
+.cluster-bug-link:hover{border-color:#58a6ff;background:#1c2333}
+.recurrence-badge{background:#2d1b1b;color:#f85149;border:1px solid #f85149;
+                  border-radius:4px;padding:2px 8px;font-size:10px;
+                  font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+.cluster-help{font-size:11px;color:var(--muted);margin-top:12px;
+              padding:8px 12px;background:#0d1117;border-radius:6px;
+              border-left:3px solid #a371f7}
+
+/* ── Cross-spec inconsistency section ──────────────────────────────────── */
+.ci-summary{margin:24px 0 16px}
+.ci-headline{font-size:13px;color:var(--muted);margin-bottom:14px}
+.ci-headline strong{color:var(--c-medium)}
+.ci-list{display:flex;flex-direction:column;gap:10px}
+.ci-row{background:var(--surface);border:1px solid var(--border);
+        border-radius:8px;padding:12px 16px}
+.ci-cat{font-weight:600;color:var(--text);font-size:13px;margin-bottom:8px}
+.ci-table{width:100%;border-collapse:collapse;font-size:12px}
+.ci-table th{background:#0d1117;color:var(--muted);font-size:10px;
+             text-transform:uppercase;letter-spacing:.5px;
+             padding:6px 12px;text-align:left;border:1px solid var(--border)}
+.ci-table td{padding:6px 12px;border:1px solid var(--border)}
+.ci-value code{color:var(--c-medium);font-weight:600}
+.ci-spec-chip{display:inline-block;font-size:10px;font-family:'SF Mono',monospace;
+              background:#0d1117;color:#a371f7;border:1px solid var(--border);
+              border-radius:4px;padding:2px 6px;margin:2px 3px}
+
+/* ── Test quality audit section ─────────────────────────────────────────── */
+.tq-summary{margin:24px 0 16px}
+.tq-headline{font-size:13px;color:var(--muted);margin-bottom:14px}
+.tq-headline strong{color:var(--c-medium)}
+.tq-table{width:100%;border-collapse:collapse;font-size:12px;
+          background:var(--surface);border:1px solid var(--border);
+          border-radius:8px;overflow:hidden}
+.tq-table th{background:#0d1117;color:var(--muted);font-size:10px;
+             text-transform:uppercase;letter-spacing:.5px;
+             padding:10px 14px;text-align:left}
+.tq-table td{padding:9px 14px;border-top:1px solid var(--border)}
+.tq-table tr:hover td{background:#1c2333}
+.tq-help{font-size:11px;color:var(--muted);margin-top:12px;
+         padding:8px 12px;background:#0d1117;border-radius:6px;
+         border-left:3px solid var(--c-medium)}
+
+/* ── Test data viewer (expandable) ──────────────────────────────────────── */
+.td-summary{margin:24px 0 16px}
+.td-headline{font-size:13px;color:var(--muted);margin-bottom:14px}
+.td-list{display:flex;flex-direction:column;gap:8px}
+.td-spec-row, .td-type-row{
+  background:var(--surface);border:1px solid var(--border);border-radius:8px;
+  overflow:hidden
+}
+.td-type-row{margin-top:6px;background:#0d1117}
+.td-spec-row > summary, .td-type-row > summary{
+  list-style:none;cursor:pointer;padding:11px 16px;
+  display:flex;align-items:center;gap:14px;font-size:13px;
+  user-select:none;transition:background .12s
+}
+.td-spec-row > summary::-webkit-details-marker,
+.td-type-row > summary::-webkit-details-marker{display:none}
+.td-spec-row > summary::before, .td-type-row > summary::before{
+  content:"▶";color:var(--muted);font-size:9px;width:12px;flex-shrink:0
+}
+.td-spec-row[open] > summary::before, .td-type-row[open] > summary::before{
+  content:"▼"
+}
+.td-spec-row > summary:hover, .td-type-row > summary:hover{background:#1c2333}
+.td-spec-name{font-weight:600;color:var(--text);flex:1}
+.td-type-name{font-family:'SF Mono',monospace;color:var(--c-low);
+              font-size:12px;flex:1}
+.td-count{font-size:11px;color:var(--muted);background:#0d1117;
+          border:1px solid var(--border);border-radius:4px;padding:2px 8px}
+.td-data-count{font-size:11px;color:#a371f7;background:rgba(163,113,247,.10);
+               border-radius:4px;padding:2px 8px;font-weight:600}
+.td-spec-body, .td-type-body{
+  padding:12px 18px;border-top:1px solid var(--border)
+}
+.td-help{font-size:11px;color:var(--muted);margin-bottom:10px;
+         padding:6px 10px;background:#0d1117;border-radius:5px;
+         border-left:3px solid #a371f7}
+.td-data-list{margin:8px 0;padding-left:20px;color:var(--text);font-size:12px}
+.td-data-list li{padding:3px 0;line-height:1.5}
+.td-data-list code{background:#0d1117;border:1px solid var(--border);
+                    border-radius:3px;padding:1px 6px;font-size:11px;
+                    color:#a371f7}
+.td-src{color:#58a6ff;font-family:'SF Mono',monospace;font-size:11px}
+.td-empty{color:var(--muted);font-style:italic;font-size:12px;padding:8px 0}
+.td-truncated{font-size:11px;color:var(--muted);margin-top:6px;
+              padding:6px 10px;background:#0d1117;border-radius:4px}
+
+/* ── Section titles ── */
+.sec-title{font-size:16px;font-weight:600;border-bottom:1px solid var(--border);
+           padding-bottom:10px;margin:40px 0 20px}
+.sec-title .count{background:var(--border);color:var(--muted);
+                  font-size:11px;padding:2px 8px;border-radius:99px;margin-left:8px;font-weight:400}
+
+/* ── Severity badge ── */
+.badge{display:inline-block;padding:3px 10px;border-radius:99px;font-size:11px;
+       font-weight:600;letter-spacing:.4px;text-transform:uppercase}
+.badge.CRITICAL{background:var(--c-critical-bg);color:var(--c-critical);border:1px solid var(--c-critical)}
+.badge.HIGH    {background:var(--c-high-bg);    color:var(--c-high);    border:1px solid var(--c-high)}
+.badge.MEDIUM  {background:var(--c-medium-bg);  color:var(--c-medium);  border:1px solid var(--c-medium)}
+.badge.LOW     {background:var(--c-low-bg);     color:var(--c-low);     border:1px solid var(--c-low)}
+.badge.PASS    {background:var(--c-pass-bg);    color:var(--c-pass);    border:1px solid var(--c-pass)}
+.badge.FAIL    {background:var(--c-critical-bg);color:var(--c-critical);border:1px solid var(--c-critical)}
+.badge.gen-fail{background:#3d2000;color:#fb923c;border:1px solid #fb923c}
+.badge.P0{background:#450a0a;color:#fca5a5;border:1px solid #f85149}
+.badge.P1{background:#3d1a0a;color:#fdba74;border:1px solid #f0883e}
+.badge.P2{background:#1a2e0a;color:#86efac;border:1px solid #3fb950}
+.badge.P3{background:#0a1a2e;color:#93c5fd;border:1px solid #58a6ff}
+
+/* ── Priority framework strip ── */
+.priority-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:28px}
+.pstrip-item{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+            padding:14px 16px;cursor:pointer;transition:transform .12s,border-color .12s,background .12s;
+            text-align:center}
+.pstrip-item:hover{background:#1c2333;transform:translateY(-2px)}
+.pstrip-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px}
+.pstrip-val{font-size:28px;font-weight:700;line-height:1;margin-bottom:4px}
+.pstrip-sla{font-size:10px;color:var(--muted);margin-top:4px}
+.pstrip-item.p0{border-top:3px solid var(--c-critical)}
+.pstrip-item.p0 .pstrip-label,.pstrip-item.p0 .pstrip-val{color:var(--c-critical)}
+.pstrip-item.p1{border-top:3px solid var(--c-high)}
+.pstrip-item.p1 .pstrip-label,.pstrip-item.p1 .pstrip-val{color:var(--c-high)}
+.pstrip-item.p2{border-top:3px solid var(--c-medium)}
+.pstrip-item.p2 .pstrip-label,.pstrip-item.p2 .pstrip-val{color:var(--c-medium)}
+.pstrip-item.p3{border-top:3px solid var(--c-low)}
+.pstrip-item.p3 .pstrip-label,.pstrip-item.p3 .pstrip-val{color:var(--c-low)}
+@media(max-width:768px){.priority-strip{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.priority-strip{grid-template-columns:1fr 1fr}}
+
+/* ── Board section chip ── */
+.board-chip{font-size:10px;font-weight:700;letter-spacing:.4px;padding:2px 8px;
+           border-radius:4px;text-transform:uppercase;display:inline-block}
+.board-chip.expedite{background:#450a0a;color:#fca5a5;border:1px solid #f85149}
+.board-chip.else{background:#0a1628;color:#93c5fd;border:1px solid #3b82f6}
+
+/* ── BIZ-ESCALATE badge ── */
+.biz-badge{font-size:10px;font-weight:700;letter-spacing:.4px;padding:2px 8px;
+          border-radius:4px;background:#2d1b55;color:#d8b4fe;border:1px solid #7c3aed;
+          display:inline-block;animation:biz-pulse 2s ease-in-out infinite}
+@keyframes biz-pulse{0%,100%{opacity:1} 50%{opacity:.7}}
+
+/* ── SLA chip ── */
+.sla-chip{font-size:10px;color:var(--muted);background:#0d1117;border:1px solid var(--border);
+         border-radius:4px;padding:2px 8px;display:inline-block}
+
+/* ── Priority rationale info block ── */
+.info-block.priority{background:#0a1822;border-left:3px solid #60a5fa}
+.info-block.priority .ib-label{color:#60a5fa}
+
+/* ── Bug ticket card ── */
+.bug-card{background:var(--surface);border:1px solid var(--border);
+          border-radius:var(--radius);margin-bottom:28px;overflow:hidden}
+.bug-card-hdr{padding:16px 20px;display:flex;align-items:flex-start;
+              justify-content:space-between;flex-wrap:wrap;gap:8px;
+              border-bottom:1px solid var(--border)}
+.bug-card-hdr .left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bug-id{font-size:12px;font-weight:700;color:var(--muted);
+        font-family:monospace;background:#0d1117;border:1px solid var(--border);
+        padding:2px 8px;border-radius:4px}
+.bug-title{font-size:15px;font-weight:600;color:var(--text);margin-top:2px}
+.bug-meta{font-size:12px;color:var(--muted);display:flex;gap:16px;flex-wrap:wrap;margin-top:6px}
+.bug-meta span{display:flex;align-items:center;gap:4px}
+.bug-body{padding:20px}
+
+/* ── Two-col grid ── */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+@media(max-width:640px){.two-col{grid-template-columns:1fr}}
+
+/* ── Info blocks ── */
+.info-block{border-radius:8px;padding:14px 16px}
+.info-block .ib-label{font-size:11px;font-weight:600;text-transform:uppercase;
+                      letter-spacing:.6px;margin-bottom:8px}
+.info-block.expected{background:#0d2818;border-left:3px solid var(--c-pass)}
+.info-block.expected .ib-label{color:var(--c-pass)}
+.info-block.actual  {background:var(--c-critical-bg);border-left:3px solid var(--c-critical)}
+.info-block.actual .ib-label{color:var(--c-critical)}
+.info-block.analysis{background:#1c1a2e;border-left:3px solid #a371f7}
+.info-block.analysis .ib-label{color:#a371f7}
+.info-block.fix     {background:#0a2218;border-left:3px solid var(--c-pass)}
+.info-block.fix .ib-label{color:var(--c-pass)}
+.info-block.rootcause{background:#1c1200;border-left:3px solid var(--c-medium)}
+.info-block.rootcause .ib-label{color:var(--c-medium)}
+
+/* ── Steps list ── */
+ol.steps{padding-left:20px;color:var(--text)}
+ol.steps li{margin-bottom:5px}
+
+/* ── Screenshot ── */
+.shot-wrap{margin-top:16px}
+.shot-label{font-size:11px;font-weight:600;text-transform:uppercase;
+            letter-spacing:.6px;color:var(--muted);margin-bottom:8px;
+            display:flex;align-items:center;gap:6px}
+.shot-label::before{content:"📸"}
+.screenshot{width:100%;border:1px solid var(--border);border-radius:8px;
+            cursor:zoom-in;transition:opacity .2s}
+.screenshot:hover{opacity:.9}
+.no-shot{background:#0d1117;border:1px dashed var(--border);border-radius:8px;
+         padding:20px;text-align:center;color:var(--muted);font-size:12px}
+
+/* ── Video PoC ── */
+.video-wrap{margin-top:16px}
+.video-label{font-size:11px;font-weight:600;text-transform:uppercase;
+             letter-spacing:.6px;color:var(--muted);margin-bottom:8px;
+             display:flex;align-items:center;gap:6px}
+.video-label::before{content:"🎬"}
+.poc-video{width:100%;max-height:540px;border:1px solid var(--border);
+           border-radius:8px;background:#000}
+.video-cta{display:inline-block;margin-top:6px;font-size:11px;color:#58a6ff;
+           text-decoration:none}
+.video-cta:hover{text-decoration:underline}
+
+/* ── Sticky back button (top of report) ── */
+.back-bar{position:sticky;top:0;z-index:50;background:#0d1117ee;
+          border-bottom:1px solid var(--border);padding:8px 0;
+          backdrop-filter:blur(8px)}
+.back-bar-inner{max-width:1100px;margin:0 auto;padding:0 20px;
+                 display:flex;align-items:center;gap:14px;font-size:12px}
+.back-link{color:#58a6ff;text-decoration:none;display:inline-flex;
+            align-items:center;gap:6px;font-weight:600;
+            padding:6px 12px;border:1px solid var(--border);border-radius:6px;
+            background:#161b22;transition:background .15s,border-color .15s}
+.back-link:hover{background:#1c2333;border-color:#58a6ff}
+.back-bar-spacer{flex:1}
+.back-bar-quick{color:var(--muted);font-size:11px}
+.back-bar-quick a{color:#58a6ff;text-decoration:none;margin-left:8px}
+.back-bar-quick a:hover{text-decoration:underline}
+
+/* ── Footer + contact card ── */
+.footer-wrap{margin-top:60px;padding:24px 20px;border-top:1px solid var(--border);
+             text-align:center}
+.contact-card{display:inline-flex;flex-direction:column;align-items:center;
+              gap:6px;padding:18px 28px;background:var(--surface);
+              border:1px solid var(--border);border-radius:10px;
+              margin:14px auto 18px}
+.contact-card .name{font-weight:700;font-size:15px;color:var(--text)}
+.contact-card .title{font-size:12px;color:var(--muted)}
+.contact-card .links{display:flex;gap:14px;margin-top:8px;flex-wrap:wrap;
+                     justify-content:center}
+.contact-card .links a{color:#58a6ff;text-decoration:none;font-size:12px;
+                       padding:5px 10px;border:1px solid var(--border);
+                       border-radius:6px;background:#0d1117;
+                       transition:background .15s,border-color .15s}
+.contact-card .links a:hover{background:#1c2333;border-color:#58a6ff}
+
+/* ── Error/traceback collapsible ── */
+.err-toggle{width:100%;background:#0d1117;border:1px solid var(--border);
+            border-radius:6px;padding:10px 14px;color:var(--c-critical);
+            font-family:monospace;font-size:12px;cursor:pointer;text-align:left;
+            display:flex;justify-content:space-between;align-items:center;
+            margin-top:14px}
+.err-toggle:hover{background:#161b22}
+.err-body{display:none;margin-top:1px}
+.err-body.open{display:block}
+
+/* ── Env strip ── */
+.env-strip{font-size:11px;color:var(--muted);display:flex;gap:16px;flex-wrap:wrap;
+           margin-top:14px;padding-top:14px;border-top:1px solid var(--border)}
+.env-strip span{display:flex;gap:4px}
+.env-strip b{color:var(--text)}
+
+/* ── Results table ── */
+table{width:100%;border-collapse:collapse;background:var(--surface);
+      border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+th{background:#0d1117;color:var(--muted);font-size:11px;text-transform:uppercase;
+   letter-spacing:.5px;padding:10px 16px;text-align:left}
+td{padding:10px 16px;border-top:1px solid var(--border);font-size:13px}
+tr:hover td{background:#1c2333}
+
+/* ── Gaps block ── */
+.gap-block{background:var(--surface);border:1px solid var(--border);
+           border-radius:var(--radius);padding:20px;margin-bottom:20px}
+.gap-block h3{color:#a371f7;font-size:14px;margin-bottom:12px}
+.gap-block p,.gap-block li{color:var(--muted);font-size:13px;margin-bottom:4px}
+
+/* ── Evidence panels ── */
+.ev-toggle{width:100%;background:#0a1628;border:1px solid var(--border);border-radius:6px;
+           padding:9px 14px;color:var(--c-low);font-family:monospace;font-size:12px;
+           cursor:pointer;text-align:left;display:flex;justify-content:space-between;
+           align-items:center;margin-top:10px}
+.ev-toggle:hover{background:#0e1e38}
+.ev-body{display:none;margin-top:1px}
+.ev-body.open{display:block}
+.ev-table{width:100%;border-collapse:collapse;font-size:11px;margin-top:4px}
+.ev-table th{background:#0d1117;color:var(--muted);padding:5px 10px;text-align:left;font-weight:600}
+.ev-table td{padding:4px 10px;border-top:1px solid #21262d;color:var(--text);
+             word-break:break-all;max-width:400px}
+.ev-table tr:nth-child(even) td{background:#0d1117}
+.perf-grid{display:flex;gap:16px;flex-wrap:wrap;margin-top:4px}
+.perf-stat{background:#0d1117;border:1px solid var(--border);border-radius:6px;
+           padding:10px 16px;min-width:120px;text-align:center}
+.perf-stat .pval{font-size:22px;font-weight:700;color:var(--c-low)}
+.perf-stat .plbl{font-size:10px;color:var(--muted);text-transform:uppercase;
+                 letter-spacing:.5px;margin-top:4px}
+.pval.warn{color:var(--c-medium)}
+.pval.bad{color:var(--c-critical)}
+
+/* ── Per-spec test detail blocks ── */
+.spec-blk{background:var(--surface);border:1px solid var(--border);
+          border-radius:var(--radius);margin-bottom:16px;overflow:hidden}
+.spec-blk-hdr{padding:14px 20px;display:flex;align-items:center;
+              justify-content:space-between;cursor:pointer;user-select:none}
+.spec-blk-hdr:hover{background:#1c2333}
+.spec-blk-title{font-size:14px;font-weight:600;display:flex;align-items:center;gap:10px}
+.spec-blk-toggle{font-size:12px;color:var(--muted)}
+.spec-blk-body{display:none}
+.spec-blk-body.open{display:block}
+.test-table{width:100%;border-collapse:collapse;font-size:12px}
+.test-table th{background:#0d1117;color:var(--muted);font-size:10px;
+               text-transform:uppercase;letter-spacing:.5px;padding:8px 14px;text-align:left}
+.test-table td{padding:9px 14px;border-top:1px solid var(--border);vertical-align:top}
+.test-table tr:hover td{background:#1c2333}
+.test-row-pass td:first-child{border-left:3px solid var(--c-pass)}
+.test-row-fail td:first-child{border-left:3px solid var(--c-critical)}
+.test-row-skip td:first-child{border-left:3px solid var(--muted)}
+.tname{font-family:monospace;color:var(--c-low);font-size:12px}
+.tname-title{color:var(--text);font-weight:500;margin-bottom:2px}
+.twhat{color:var(--muted);font-size:12px}
+.tdata{font-family:monospace;color:#a371f7;font-size:11px}
+.tdata-empty{color:var(--muted);font-size:11px;font-style:italic}
+
+/* ── Expandable per-test rows (uses native <details>) ───────────────────── */
+.trow-help{padding:10px 16px;font-size:11px;color:var(--muted);
+           border-bottom:1px solid var(--border);background:#0d1117}
+.trow{border-bottom:1px solid var(--border)}
+.trow:last-child{border-bottom:none}
+.trow > summary{
+  list-style:none;cursor:pointer;padding:11px 16px;display:flex;
+  align-items:center;gap:14px;font-size:13px;user-select:none;
+  transition:background .12s
+}
+.trow > summary::-webkit-details-marker{display:none}
+.trow > summary::before{
+  content:"▶";color:var(--muted);font-size:9px;width:12px;flex-shrink:0
+}
+.trow[open] > summary::before{content:"▼"}
+.trow > summary:hover{background:#1c2333}
+.trow.pass{border-left:3px solid var(--c-pass)}
+.trow.fail{border-left:3px solid var(--c-critical);background:#1f1414}
+.trow.skip{border-left:3px solid var(--muted)}
+.trow.fail > summary{background:#1f1414}
+.trow.fail > summary:hover{background:#2a1a1a}
+
+.t-chip{font-size:10px;font-weight:700;letter-spacing:.5px;padding:3px 8px;
+        border-radius:4px;font-family:'SF Mono',monospace;flex-shrink:0;
+        min-width:88px;text-align:center}
+.t-chip.pass{background:rgba(63,185,80,.16);color:var(--c-pass);border:1px solid var(--c-pass)}
+.t-chip.fail{background:rgba(248,81,73,.16);color:var(--c-critical);border:1px solid var(--c-critical)}
+.t-chip.skip{background:rgba(139,148,158,.16);color:var(--muted);border:1px solid var(--muted)}
+.t-chip.unknown{background:#1c2333;color:var(--muted);border:1px solid var(--border)}
+.trow-name{font-family:'SF Mono',monospace;color:var(--text);font-size:12px;
+           overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.trow-params{font-family:'SF Mono',monospace;color:#a371f7;font-size:11px;
+             padding:2px 8px;background:rgba(163,113,247,.10);
+             border-radius:4px;flex-shrink:0;max-width:240px;
+             overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trow-dur{color:var(--muted);font-size:11px;flex-shrink:0;min-width:48px;text-align:right}
+
+.trow-details{padding:14px 18px 18px 42px;background:#0d1117;
+              border-top:1px solid var(--border)}
+.td-row{display:flex;gap:12px;align-items:flex-start;padding:5px 0;
+        font-size:13px;line-height:1.6}
+.td-lbl{font-weight:600;color:var(--muted);min-width:160px;flex-shrink:0;
+       font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+.td-lbl.exp{color:var(--c-pass)}
+.td-lbl.act{color:var(--c-critical)}
+.td-val{color:var(--text);flex:1}
+.td-val.td-data{font-family:'SF Mono',monospace;color:#a371f7;font-size:12px}
+.td-val.td-empty{color:var(--muted);font-style:italic}
+.td-val a{color:#58a6ff;text-decoration:none}
+.td-val a:hover{text-decoration:underline}
+
+.console-err{background:var(--c-critical-bg);border-left:3px solid var(--c-critical);
+             padding:6px 10px;border-radius:4px;margin-bottom:4px;font-size:11px;
+             font-family:monospace;color:var(--c-critical)}
+.console-warn{background:var(--c-medium-bg);border-left:3px solid var(--c-medium);
+              padding:6px 10px;border-radius:4px;margin-bottom:4px;font-size:11px;
+              font-family:monospace;color:var(--c-medium)}
+
+/* ── Lightbox ── */
+#lb{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);
+    z-index:1000;cursor:zoom-out;justify-content:center;align-items:center}
+#lb.show{display:flex}
+#lb img{max-width:95vw;max-height:92vh;border-radius:8px;border:2px solid var(--border)}
+
+/* ── Responsive — tablet + mobile breakpoints ─────────────────────────── */
+@media (max-width:1024px) {
+  .wrap{padding:16px 14px}
+  .hdr-inner{flex-direction:column;align-items:flex-start;gap:12px}
+  .hdr-meta{flex-direction:row;flex-wrap:wrap;gap:10px}
+  .stats{grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+  .stat .val{font-size:26px}
+  .two-col{grid-template-columns:1fr}
+}
+@media (max-width:768px) {
+  .wrap{padding:12px 10px}
+  .hdr h1{font-size:22px}
+  .hdr-meta{font-size:12px}
+  .stats{grid-template-columns:repeat(2,1fr);gap:8px}
+  .stat{padding:14px 12px}
+  .stat .val{font-size:22px}
+  .stat .label{font-size:10px}
+  .filter-bar{flex-direction:column;align-items:stretch}
+  .filter-bar .fbtn,.filter-bar .fbtn-action,.filter-bar .fbtn-search{width:100%}
+  .trow > summary{flex-wrap:wrap;gap:8px}
+  .trow-name{font-size:11px}
+  .trow-params{max-width:100%;font-size:10px}
+  .trow-details{padding:12px 12px 14px 28px}
+  .td-row{flex-direction:column;gap:2px}
+  .td-lbl{min-width:auto}
+  table,.test-table{font-size:11px;display:block;overflow-x:auto}
+  .bug-card-hdr{padding:14px}
+  .bug-title{font-size:14px}
+  .bug-body{padding:14px}
+  .cluster-row{grid-template-columns:1fr;gap:8px}
+  .cluster-tickets{justify-content:flex-start;max-width:100%}
+  .ci-table{font-size:10px}
+  .tq-table{font-size:10px}
+  .ev-table{display:block;overflow-x:auto}
+  .perf-grid{flex-wrap:wrap}
+  .perf-stat{min-width:90px;flex:1}
+  .back-bar-inner{flex-direction:column;align-items:flex-start;gap:6px;padding:0 12px}
+  .back-bar-quick{font-size:10px}
+}
+@media (max-width:480px) {
+  .stats{grid-template-columns:1fr 1fr;gap:6px}
+  .hdr h1{font-size:18px}
+  .sec-title{font-size:14px}
+  .footer-wrap{padding:18px 12px}
+  .contact-card{padding:14px 18px}
+  .contact-card .links{flex-direction:column;gap:6px}
+}
+
+/* ── Print ── */
+@media print{
+  .hdr-meta .print-btn,.err-toggle{display:none}
+  .err-body{display:block!important}
+  body{background:#fff;color:#000}
+  .bug-card{border:1px solid #ccc;break-inside:avoid}
+  .back-bar{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- Sticky back-button bar — visible on all reports so users can return
+     to the dashboard regardless of which #anchor they opened. -->
+<div class="back-bar">
+  <div class="back-bar-inner">
+    <a href="../index.html" class="back-link">← Back to Dashboard</a>
+    <span class="back-bar-spacer"></span>
+    <span class="back-bar-quick">
+      Jump:
+      <a href="#bugs">🐛 Bugs</a>
+      <a href="#tests">🧪 Tests</a>
+      <a href="#summary-table">📊 Summary</a>
+    </span>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div id="lb" onclick="this.classList.remove('show')">
+  <img id="lb-img" src="" alt="Screenshot"/>
+</div>
+
+<!-- Header -->
+<div class="hdr">
+  <div class="hdr-inner">
+    <div class="hdr-left">
+      <h1><span>QA</span> Bug Report</h1>
+      <div style="font-size:13px;color:var(--muted);margin-top:4px">
+        AI-generated · autonomous · intent-based testing
+      </div>
+    </div>
+    <div class="hdr-meta">
+      <div><b>Date:</b> 2026-12-24 08:46:43</div>
+      <div><b>Target:</b> </div>
+      <div><b>AI Model:</b> unknown (local · no API key)</div>
+      <div><b>Browser:</b> Chromium (headless)</div>
+      <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- Stats — every card is clickable; jumps to a filtered section -->
+<div class="stats">
+  <a href="#bugs"        class="stat critical" data-filter="bugs"     title="Show CRITICAL bug tickets"><div class="label">Critical</div><div class="val">0</div></a>
+  <a href="#bugs"        class="stat high"     data-filter="bugs"     title="Show HIGH bug tickets"><div class="label">High</div>    <div class="val">0</div></a>
+  <a href="#bugs"        class="stat medium"   data-filter="bugs"     title="Show MEDIUM bug tickets"><div class="label">Medium</div>  <div class="val">1</div></a>
+  <a href="#bugs"        class="stat low"      data-filter="bugs"     title="Show LOW bug tickets"><div class="label">Low</div>     <div class="val">0</div></a>
+  <a href="#tests"       class="stat pass"     data-filter="passed"   title="Show only PASSED tests"><div class="label">Passed</div>  <div class="val">17</div></a>
+  <a href="#tests"       class="stat fail"     data-filter="failed"   title="Show only FAILED tests"><div class="label">Failed</div>  <div class="val">1</div></a>
+  <a href="#tests"       class="stat total"    data-filter="all"      title="Show all tests"><div class="label">Total Tests</div><div class="val">18</div></a>
+</div>
+
+<!-- Priority breakdown — click to filter bug list by priority level -->
+<div class="priority-strip">
+  <div class="pstrip-item p0" onclick="applyBugFilter('P0')"
+       title="P0 Highest · 24h SLA · Expedite section — hotfix immediately">
+    <div class="pstrip-label">P0 · Highest</div>
+    <div class="pstrip-val">0</div>
+    <div class="pstrip-sla">⏱ 24h SLA &nbsp;·&nbsp; 🎯 Expedite</div>
+  </div>
+  <div class="pstrip-item p1" onclick="applyBugFilter('P1')"
+       title="P1 High · 2–3 working days · Expedite section">
+    <div class="pstrip-label">P1 · High</div>
+    <div class="pstrip-val">0</div>
+    <div class="pstrip-sla">⏱ 2–3 working days &nbsp;·&nbsp; 🎯 Expedite</div>
+  </div>
+  <div class="pstrip-item p2" onclick="applyBugFilter('P2')"
+       title="P2 Medium · Current or next sprint · Everything Else">
+    <div class="pstrip-label">P2 · Medium</div>
+    <div class="pstrip-val">1</div>
+    <div class="pstrip-sla">⏱ Current sprint &nbsp;·&nbsp; 📋 Everything Else</div>
+  </div>
+  <div class="pstrip-item p3" onclick="applyBugFilter('P3')"
+       title="P3 Low · Backlog · Everything Else">
+    <div class="pstrip-label">P3 · Low</div>
+    <div class="pstrip-val">0</div>
+    <div class="pstrip-sla">⏱ Backlog &nbsp;·&nbsp; 📋 Everything Else</div>
+  </div>
+</div>
+
+<!-- Cluster summary — groups bugs by root cause (e.g. 6 missing-headers
+     finding share '1 root cause: security headers') -->
+
+<div class="cluster-summary" id="clusters">
+  <div class="sec-title" style="margin:24px 0 12px">
+    🎯 Root-Cause Summary <span class="count">1 clusters</span>
+  </div>
+  <div class="cluster-headline">1 bug ticket(s) → <strong>1 unique root cause(s)</strong></div>
+  <div class="cluster-list">
+<div class="cluster-row">
+  <div class="cluster-meta">
+    <span class="badge MEDIUM">MEDIUM</span>
+    <span class="badge P2">P2</span>
+    <span class="cluster-count">1× affected</span>
+    
+  </div>
+  <div class="cluster-title">Uncategorized failure</div>
+  <div class="cluster-tickets"><a href="#QA-15 -001" class="cluster-bug-link">QA-15 -001</a></div>
+</div></div>
+  <div class="cluster-help">
+    Bugs sharing a root cause are grouped here so you fix one thing
+    instead of N. Click any ticket ID to jump to its full bug card below.
+  </div>
+</div>
+
+<!-- Extra section: cross-spec inconsistencies, etc. -->
+
+
+<!-- Bug Tickets -->
+<div class="sec-title" id="bugs">
+  Bug Tickets <span class="count">1</span>
+</div>
+
+<!-- Bug-tickets filters — by severity or by priority level -->
+<div class="filter-bar bug-filter-bar" id="bug-filter-bar">
+  <span class="filter-lbl">Severity:</span>
+  <button class="fbtn active" data-bug-filter="all">All (1)</button>
+  <button class="fbtn fbtn-critical" data-bug-filter="CRITICAL">Critical (0)</button>
+  <button class="fbtn fbtn-high"     data-bug-filter="HIGH">High (0)</button>
+  <button class="fbtn fbtn-medium"   data-bug-filter="MEDIUM">Medium (1)</button>
+  <button class="fbtn fbtn-low"      data-bug-filter="LOW">Low (0)</button>
+</div>
+<div class="filter-bar" style="margin-top:6px">
+  <span class="filter-lbl">Priority:</span>
+  <button class="fbtn" data-bug-filter="P0" title="P0 Highest — 24h SLA — Expedite">P0 Highest (0)</button>
+  <button class="fbtn" data-bug-filter="P1" title="P1 High — 2-3 days — Expedite">P1 High (0)</button>
+  <button class="fbtn" data-bug-filter="P2" title="P2 Medium — This sprint">P2 Medium (1)</button>
+  <button class="fbtn" data-bug-filter="P3" title="P3 Low — Backlog">P3 Low (0)</button>
+</div>
+
+<div id="bug-list">
+
+<div class="bug-card" id="QA-15 -001" data-priority="P2">
+  <div class="bug-card-hdr">
+    <div>
+      <div class="left">
+        <span class="bug-id">QA-15 -001</span>
+        <span class="badge MEDIUM">MEDIUM</span>
+        <span class="badge P2">P2</span>
+        
+      </div>
+      <div class="bug-title">Failed: Test qa15 https enforced</div>
+      <div class="bug-meta">
+        <span>🔗 <a href="" target="_blank"></a></span>
+        <span>🧪 <code>test_qa15_https_enforced</code></span>
+        <span>🕐 2026-12-24 08:46:43</span>
+        <span>⏱ 0.39s</span>
+        
+        
+      </div>
+    </div>
+  </div>
+  <div class="bug-body">
+    
+    
+<div class="info-block analysis" style="margin-bottom:16px">
+  <div class="ib-label">📋 What this test was checking</div>
+  <div>The HTTP version of BASE_URL must redirect to HTTPS — verified against the staging site.</div>
+</div>
+    
+<div class="info-block analysis" style="margin-bottom:16px">
+  <div class="ib-label">🧪 Test data used</div>
+  <div style="font-family:'SF Mono',monospace;color:#a371f7;font-size:12px">
+    BASE_URL
+  </div>
+</div>
+    
+<div style="margin-bottom:16px">
+  <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;
+              color:var(--muted);margin-bottom:8px">Steps to Reproduce</div>
+  <ol class="steps"><li>Open a browser and go to the test URL</li><li>Observe the result: it does NOT match what the test expected (see Actual Behavior)</li></ol>
+</div>
+    
+<div class="two-col">
+  <div class="info-block expected">
+    <div class="ib-label">✓ What should happen</div>
+    <div>The HTTP version of BASE_URL must redirect to HTTPS.</div>
+  </div>
+  <div class="info-block actual">
+    <div class="ib-label">✗ What actually happened</div>
+    <div>HTTP request to http://dev.prowhats.com/en did not redirect to HTTPS. Final URL: http://dev.prowhats.com/en</div>
+  </div>
+</div>
+    
+<div class="shot-wrap">
+  <div class="shot-label">Proof of Concept — Screenshot (annotated with bug)</div>
+  <img class="screenshot" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABQAAAAMqCAIAAABSYXvKAAA3rUlEQVR42u3deZRU9YHo8dt7N72ydLPTrCouBHABRQ1IFIwaExFjHHWy4Lgb17ycqHHyJuqYRM3jTYzRpyaaTNQsronLJApGQFAUlbDIKjs0TTcNvW/vj4KibHqpqu4GGj+fM2dOUVZXbt363eVbde+thDcGDQoAAADgcJdoFgAAACCAAQAAQAADAACAAAYAAAABDAAAAAIYAAAABDAAAAAIYAAAABDAAAAACGAAAAAQwAAAACCAAQAAQAADAACAAAYAAAABDAAAAAIYAAAA4pAcx99MWLgwtVevVh4w54QTaoqKWnnAxNWrE5KSIu9prK+vr6io3rixbNGiTU8/XfbBB638yfwzzqhYtSr8n3pOnjzq8cdDtytWr54/aVKTv00fMKDPhRfmnXRSt2HDUvLygoSEup07a3furFq/vuyDD0oXLCh9553oX363oUP7TJ+eN25cRmFhcm5uQ3V17Y4d1Zs2lS5YUPzGG/tPecbgweNnz468Z8GZZ5Z/8kk0syUIgoaqqpri4l0ff7z1ueeKXn01fP8p8+en9ekTzQRXb9kyd9y4+OZhM+9UQ0N9eXnVhg2lCxZseuqp8hUronkVkd49++zdS5Y08+DGxoa6uobKytrS0qr163d9/PHW55/fvXSppRQAADhoARwEweKrry7661/3vz99wICT58yJ4wkTkpKSs7OTjzoq86ij+l588Zr77187c2b7X15SRsaw22/vd8klTZIstaAgtaAgc8SInmec0WwzN/9s3bqN+NGP+k6fHiQkhO9MTElJzsrKGDQob/z43OOPX3TJJU3+qs+FFza9Z9q0VffeG+VLSExPT+/fP71///ypU4tnzVp85ZUNVVUHccQkJCYmZ2dnjRyZNXJk/3/5l6U337z1hRc66KkTElNSElNSknNyMgYN6j5hwqCrrtoxe/bSW2+t2bbNsgoAABycAO5Aoa8iE1NTe02devT/+T8JiYlBEAy5+eai114rX768XfWbmTnm6aezR40K/bNi1aq1M2eWzJ1bV1KSnJeXM3Zs7/POy//yl6N/trF/+EPWMceE/rnro4/WPPDAzoULG2trM4YMKTjvvAHf/GazUdfnggua3Nf7a19b/ZOfNNbXRzNbck88ceT996f17RsEQc+JE4ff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AAEMAAAAAhgAAAAEMAAAAAhgAAAAEMAAAAAIYAAAABDAAAAAIIABAABAAAMAAIAABgAAAAEMAAAAAhgAAAAEMAAAAAhgAAAABDAAAAAIYAAAABDAAAAAIIABAABAAAMAAIAABgAAAAEMAAAAAhgAAAAEMAAAAAIYAAAABDAAAAAIYAAAABDAAAAAIIABAABAAAMAAIAABgAAAAEMAAAAAhgAAAABDAAAAAIYAAAABDAAAAAIYAAAABDAAAAAIIABAABAAAMAAIAABgAAAAEMAACAAAYAAAABDAAAAAIYAAAABDAAAAAIYAAAABDAAAAAIIABAABAAAMAACCAzQIAAAAEMAAAAAhgAAAAEMAAAAAggAEAAEAAAwAAgAAGAAAAAQwAAAACGAAAAAEMAAAAAhgAAAAEMAAAAAhgAAAAEMAAAAAggAEAAEAAAwAAgAAGAAAAAQwAAIAABgAAAAEMAAAAAhgAAAAEMAAAAAhgAAAAEMAAAAAggAEAAEAAAwAAgAAGAABAAAMAAIAABgAAAAEMAAAAAhgAAAAEMAAAAAhgAAAAEMAAAAAggAEAAEAAAwAAIIABAABAAAMAAIAABgAAAAEMAAAAAhgAAAAEMAAAAAhgAAAAEMAAAAAggAEAABDAAAAAIIABAABAAAMAAIAABgAAAAEMAAAAAhgAAAAEMAAAAAhgAAAAEMAAAAAIYAAAABDAAAAAIIABAABAAAMAAIAABgAAAAEMAAAAAhgAAAAEMAAAAAhgAAAABDAAAAAIYAAAABDAAAAAIIABAABAAAMAAIAABgAAAAEMAAAAAhgAAAAEMAAAAAIYAAAABDAAAAAIYAAAABDAAAAAIIABAABAAAMAAIAABgAAAAEMAAAAAhgAAAABDAAAAAIYAAAABDAAAAAIYAAAABDAAAAAIIABAABAAAMAAIAABgAAQAADAACAAAYAAAABDAAAAAIYAAAABDAAAAAIYAAAABDAAAAAIIABAABAAAMAACCAAQAAQAADAACAAAYAAAABDAAAAAIYAAAABDAAAAAIYAAAABDAAAAAIIABAAAQwAAAACCAAQAAQAADAACAAAYAAAABDAAAAAIYAAAABDAAAAAIYAAAABDAAAAACGAAAAAQwAAAACCAAQAAQAADAACAAAYAAAABDAAAAAIYAAAABDAAAAAIYAAAAAQwAAAACGAAAAAQwAAAACCAAQAAQAADAACAAAYAAAABDAAAAAIYAAAABDAAAAACGAAAAAQwAAAACGAAAAAQwAAAACCAAQAAQAADAACAAAYAAAABDAAAAAIYAAAAAQwAAAACGAAAAAQwAAAACGAAAAAQwAAAACCAAQAAQAADAACAAAYAAAABDAAAgAAGAAAAAQwAAAACGAAAAAQwAAAACGAAAAAQwAAAACCAAQAAQAADAACAAAYAAEAAAwAAgAAGAAAAAQwAAAACGAAAAAQwAAAACGAAAAAQwAAAACCAAQAAQAADAAAggAEAAEAAAwAAgAAGAAAAAQwAAAACGAAAAAQwAAAACGAAAAAQwAAAAAhgAAAAEMAAAAAggAEAAEAAAwAAgAAGAAAAAQwAAAACGAAAAAQwAAAACGAAAAAEMAAAAAhgAAAAEMAAAAAggAEAAEAAAwAAgAAGAAAAAQwAAAACGAAAAAQwAAAAAhgAAAAEMAAAAAhgAAAAEMAAAAAggAEAAEAAAwAAgAAGAAAAAQwAAAACGAAAAAEMAAAAAhgAAAAEMAAAAAhgAAAAEMAAAAAggAEAAEAAAwAAgAAGAAAAAQwAAIAABgAAAAEMAAAAAhgAAAAEMAAAAAhgAAAAEMAAAAAggAEAAEAAAwAAgAAGAABAAAMAAIAABgAAAAEMAAAAAhgAAAAEMAAAAAhgAAAAEMAAAAAggAEAAEAAAwAAIIABAABAAAMAAIAABgAAAAEMAAAAAhgAAAAEMAAAAAhgAAAAEMAAAAAggAEAABDAAAAAIIABAABAAAMAAIAABgAAAAEMAAAAAhgAAAAEMAAAAAhgAAAAEMAAAAAIYAAAABDAAAAAIIABAABAAAMAAIAABgAAAAEMAAAAAhgAAAAEMAAAAALYLAAAAEAAAwAAgAAGAAAAAQwAAAACGAAAAAQwAAAACGAAAAAQwAAAACCAAQAAEMAAAAAggAEAAEAAAwAAgAAGAAAAAQwAAAACGAAAAAQwAAAACGAAAAAQwAAAAAhgAAAAEMAAAAAggAEAAEAAAwAAgAAGAAAAAQwAAAACGAAAAAQwAAAACGAAAAAEMAAAAAhgAAAAEMAAAAAggAEAAEAAAwAAgAAGAAAAAQwAAAACGAAAAAQwAAAAAhgAAAAEMAAAAAhgAAAAEMAAAAAggAEAAEAAAwAAgAAGAAAAAQwAAAACGAAAAAEMAAAAAhgAAAAEMAAAAAhgAAAAEMAAAAAggAEAAEAAAwAAgAAGAAAAAQwAAIAABgAAAAEMAAAAAhgAAAAEMAAAAAhgAAAAEMAAAAAggAEAAEAAAwAAgAAGAABAAAMAAIAABgAAAAEMAAAAAhgAAAAEMAAAAAhgAAAAEMAAAAAggAEAAEAAAwAAIIABAABAAAMAAIAABgAAAAEMAAAAAhgAAAAEMAAAAAhgAAAAEMAAAAAggAEAABDAAAAAIIABAABAAAMAAIAABgAAAAEMAAAAAhgAAAAEMAAAAAhgAAAABDAAAAAIYAAAABDAAAAAIIABAABAAAMAAIAABgAAAAEMAAAAAhgAAAAEMAAAAAIYAAAABDAAAAAIYAAAABDAAAAAIIABAABAAAMAAIAABgAAAAEMAAAAAhgAAAABDAAAAAIYAAAABDAAAAAIYAAAABDAAAAAIIABAABAAAMAAIAABgAAAAEMAACAAAYAAAABDAAAAAIYAAAABDAAAAAIYAAAABDAAAAAIIABAABAAAMAAIAABgAAQAADAACAAAYAAAABDAAAAAIYAAAABDAAAAAIYAAAABDAAAAAIIABAABAAAMAACCAAQAAQAADAACAAAYAAAABDAAAAAIYAAAABDAAAAAIYAAAABDAAAAAIIABAAAQwAAAACCAAQAAQAADAACAAAYAAAABDAAAAAIYAAAABDAAAAAIYAAAABDAAAAACGAAAAAQwAAAACCAAQAAQAADAACAAAYAAAABDAAAAAIYAAAABDAAAAAIYAAAAAQwAAAACGAAAAAQwAAAACCAAQAAQAADAACAAAYAAAABDAAAAAIYAAAABDAAAAACGAAAAAQwAAAACGAAAAAQwAAAACCAAQAAQAADAACAAAYAAAABDAAAgAAGAAAAAQwAAAACGAAAAAQwAAAACGAAAAAQwAAAACCAAQAAQAADAACAAAYAAEAAAwAAgAAGAAAAAQwAAAACGAAAAAQwAAAACGAAAAAQwAAAACCAAQAAQAADAAAggAEAAEAAAwAAgAAGAAAAAQwAAAACGAAAAAQwAAAACGAAAAAQwAAAACCAAQAAEMAAAAAggAEAAEAAAwAAgAAGAAAAAQwAAAACGAAAAAQwAAAACGAAAAAQwAAAAAhgAAAAEMAAAAAggAEAAEAAAwAAgAAGAAAAAQwAAAACGAAAAAQwAAAACGAAAAAEMAAAAAhgAAAAEMAAAAAggAEAAEAAAwAAgAAGAAAAAQwAAAACGAAAAAQwAAAAAhgAAAAEMAAAAAhgAAAAEMAAAAAggAEAAEAAAwAAgAAGAAAAAQwAAAACGAAAAAEMAAAAAhgAAAAEMAAAAAhgAAAAEMAAAAAggAEAAEAAAwAAgAAGAAAAAQwAAIAABgAAAAEMAAAAAhgAAAAEMAAAAAhgAAAAEMAAAAAggAEAAEAAAwAAIIDNAgAAAAQwAAAACGAAAAAQwAAAACCAAQAAQAADAACAAAYAAAABDAAAAAIYAAAAAQwAAAACGAAAAAQwAAAACGAAAAAQwAAAACCAAQAAQAADAACAAAYAAAABDAAAgAAGAAAAAQwAAAACGAAAAAQwAAAACGAAAAAQwAAAACCAAQAAQAADAACAAAYAAEAAAwAAgAAGAAAAAQwAAAACGAAAAAQwAAAACGAAAAAQwAAAACCAAQAAQAADAAAggAEAAEAAAwAAgAAGAAAAAQwAAAACGAAAAAQwAAAACGAAAAAQwAAAACCAAQAAEMAAAAAggAEAAEAAAwAAgAAGAAAAAQwAAAACGAAAAAQwAAAACGAAAAAQwAAAAAhgAAAAEMAAAAAggAEAAEAAAwAAgAAGAAAAAQwAAAACGAAAAAQwAAAACGAAAAAEMAAAAAhgAAAAEMAAAAAggAEAAEAAAwAAgAAGAAAAAQwAAAACGAAAAAQwAAAAAhgAAAAEMAAAAAhgAAAAEMAAAAAggAEAAEAAAwAAgAAGAAAAAQwAAAACGAAAAAEMAAAAAhgAAAAEMAAAAAhgAAAAEMAAAAAggAEAAEAAAwAAgAAGAABAAAMAAIAABgAAAAEMAAAAAhgAAAAEMAAAAAhgAAAAEMAAAAAggAEAAEAAAwAAIIABAABAAAMAAIAABgAAAAEMAAAAAhgAAAAEMAAAAAhgAAAAEMAAAAAggAEAABDAAAAAIIABAABAAAMAAIAABgAAAAEMAAAAAhgAAAAEMAAAAAhgAAAAEMAAAAAIYAAAABDAAAAA0KX9f2v26DtilO1GAAAAAElFTkSuQmCC" alt="Test failure screenshot"
+       onclick="openShot(this.src)" title="Click to enlarge"/>
+</div>
+    
+<div class="video-wrap">
+  <div class="video-label">Proof of Concept — Screen Recording</div>
+  <video class="poc-video" controls preload="metadata"
+         src="videos-embed/test_qa15_https_enforced.webm" type="video/webm">
+    Your browser does not support embedded video.
+  </video>
+  <div><a class="video-cta" href="videos-embed/test_qa15_https_enforced.webm" download>⬇ Download .webm</a></div>
+</div>
+    
+<button class="err-toggle" onclick="toggleErr('err-1')">
+  <span>▶ Show error details</span>
+  <span style="font-size:11px;color:var(--muted)">AssertionError / Traceback</span>
+</button>
+<div class="err-body" id="err-1">
+  <pre style="margin-top:8px"><strong style="color:var(--c-critical)">E   assert False
+E    +  where False = &lt;built-in method startswith of str object at 0x7f4aaee91ca0&gt;('https://')
+E    +    where &lt;built-in method startswith of str object at 0x7f4aaee91ca0&gt; = 'http://dev.prowhats.com/en'.startswith
+E    +      where 'http://dev.prowhats.com/en' = &lt;APIResponse url='http://dev.prowhats.com/en' status=200 status_text='OK'&gt;.url</strong>
+
+tests/test_qa_comprehensive.py:2852: in test_qa15_https_enforced
+    assert resp.url.startswith(&quot;https://&quot;), (
+E   AssertionError: HTTP request to http://dev.prowhats.com/en did not redirect to HTTPS. Final URL: http://dev.prowhats.com/en
+E   assert False
+E    +  where False = &lt;built-in method startswith of str object at 0x7f4aaee91ca0&gt;('https://')
+E    +    where &lt;built-in method startswith of str object at 0x7f4aaee91ca0&gt; = 'http://dev.prowhats.com/en'.startswith
+E    +      where 'http://dev.prowhats.com/en' = &lt;APIResponse url='http://dev.prowhats.com/en' status=200 status_text='OK'&gt;.url</pre>
+</div>
+    
+    <div style="margin-top:16px"></div>
+    <div class="env-strip">
+      <span><b>Browser:</b> Chromium</span>
+      <span><b>Viewport:</b> 1280x720</span>
+      <span><b>Env:</b> Staging</span>
+      <span><b>Spec:</b> <a href="" target="_blank">View page</a></span>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- Summary Table -->
+<div class="sec-title" id="summary-table">All Test Results</div>
+<table>
+  <thead>
+    <tr>
+      <th>Page</th><th>Status</th><th>Passed</th><th>Failed</th><th>Total</th><th>Bugs</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>qa15_owasp</strong></td>
+      <td><span class="badge FAIL">FAILED</span></td>
+      <td style="color:var(--c-pass)">17</td>
+      <td style="color:var(--c-critical)">1</td>
+      <td>18</td>
+      <td><a href="#QA-15 -001" class="badge MEDIUM">QA-15 -001</a></td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- Per-Spec Test Details — pass/fail filter -->
+<div class="sec-title" id="tests" style="margin-top:40px">
+  Per-Test Breakdown
+  <span class="count">click any row to expand · test data + duration shown</span>
+</div>
+<div class="filter-bar test-filter-bar">
+  <span class="filter-lbl">Show:</span>
+  <button class="fbtn active" data-test-filter="all">All (18)</button>
+  <button class="fbtn fbtn-pass" data-test-filter="passed">✅ Passed (17)</button>
+  <button class="fbtn fbtn-fail" data-test-filter="failed">❌ Failed (1)</button>
+  <input type="text" class="fbtn-search" placeholder="🔍 Search by test name..." data-search="">
+  <button class="fbtn-action" data-action="expand-all">⬇ Expand all</button>
+  <button class="fbtn-action" data-action="collapse-all">⬆ Collapse all</button>
+</div>
+<div id="spec-details">
+
+<div class="spec-blk">
+  <div class="spec-blk-hdr" onclick="toggleSpec('spec-detail-0')">
+    <span class="spec-blk-title">❌ <code>qa15_owasp</code> — <span style='color:var(--c-pass)'>17 passed</span> · <span style='color:var(--c-critical)'>1 failed</span> · 18 total</span>
+    <span class="spec-blk-toggle">▶ Show tests</span>
+  </div>
+  <div class="spec-blk-body" id="spec-detail-0">
+    <div class="trow-help">
+      Click any test row below to expand and see what was verified, the test
+      data used, and (for failures) what went wrong in plain English.
+    </div>
+    
+<details class="trow pass">
+  <summary>
+    <span class="t-chip pass">✅ PASSED</span>
+    <span class="trow-name">test_qa15_no_sensitive_endpoint_exposed</span>
+    <span class="trow-params">[/.env, env file] · BASE_URL</span>
+    <span class="trow-dur">0.70s</span>
+  </summary>
+  <div class="trow-details">
+    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Sensitive endpoints must NOT return 2xx with their content.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">[/.env, env file] · BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">0.70s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa15_no_sensitive_endpoint_exposed</code></span></div>
+  </div>
+</details>
+
+<details class="trow pass">
+  <summary>
+    <span class="t-chip pass">✅ PASSED</span>
+    <span class="trow-name">test_qa15_no_sensitive_endpoint_exposed</span>
+    <span class="trow-params">[/.git/config, git config] · BASE_URL</span>
+    <span class="trow-dur">0.70s</span>
+  </summary>
+  <div class="trow-details">
+    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Sensitive endpoints must NOT return 2xx with their content.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">[/.git/config, git config] · BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">0.70s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa15_no_sensitive_endpoint_exposed</code></span></div>
+  </div>
+</details>
+
+<details class="trow pass">
+  <summary>
+    <span class="t-chip pass">✅ PASSED</span>
+    <span class="trow-name">test_qa15_no_sensitive_endpoint_exposed</span>
+    <span class="trow-params">[/admin, admin panel] · BASE_URL</span>
+    <span class="trow-dur">0.67s</span>
+  </summary>
+  <div class="trow-details">
+    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Sensitive endpoints must NOT return 2xx with their content.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">[/admin, admin panel] · BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">0.67s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa15_no_sensitive_endpoint_exposed</code></span></div>
+  </div>
+</details>
+
+<details class="trow pass">
+  <summary>
+    <span class="t-chip pass">✅ PASSED</span>
+    <span class="trow-name">test_qa15_no_sensitive_endpoint_exposed</span>
+    <span class="trow-params">[/wp, admin, WordPress admin] · BASE_URL</span>
+    <span class="trow-dur">0.68s</span>
+  </summary>
+  <div class="trow-details">
+    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Sensitive endpoints must NOT return 2xx with their content.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">[/wp, admin, WordPress admin] · BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">0.68s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa15_no_sensitive_endpoint_exposed</code></span></div>
+  </div>
+</details>
+
+<details class="trow pass">
+  <summary>
+    <span class="t-chip pass">✅ PASSED</span>
+    <span class="trow-name">test_qa15_no_sensitive_endpoint_exposed</span>
+    <span class="trow-params">[/phpinfo.php, phpinfo] · BASE_URL</span>
+    <span class="trow-dur">0.71s</span>
+  </summary>
+  <div class="trow-details">
+    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Sensitive endpoints must NOT return 2xx with their content.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">[/phpinfo.php, phpinfo] · BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">0.71s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa15_no_sensitive_endpoint_exposed</code></span></div>
+  </div>
+</details>
+
+<details class="trow pass">
+  <summary>
+    <span class="t-chip pass">✅ PASSED</span>
+    <span class="trow-name">test_qa15_no_sensitive_endpoint_exposed</span>
+    <span class="trow-params">[/server, status, Apache server, status] · BASE_URL</span>
+    <span class="trow-dur">0.71s</span>
+  </summary>
+  <div class="trow-details">
+    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Sensitive endpoints must NOT return 2xx with their content.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">[/server, status, Apache server, status] · BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">0.71s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa15_no_sensitive_endpoint_exposed</code></span></div>
+  </div>
+</details>
+
+<details class="trow pass">
+  <summary>
+    <span class="t-chip pass">✅ PASSED</span>
+    <span class="trow-name">test_qa15_no_sensitive_endpoint_exposed</span>
+    <span class="trow-params">[/.aws/credentials, AWS credentials] · BASE_URL</span>
+    <span class="trow-dur">0.72s</span>
+  </summary>
+  <div class="trow-details">
+    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Sensitive endpoints must NOT return 2xx with their content.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">[/.aws/credentials, AWS credentials] · BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">0.72s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa15_no_sensitive_endpoint_exposed</code></span></div>
+  </div>
+</details>
+
+<details class="trow pass">
+  <summary>
+    <span class="t-chip pass">✅ PASSED</span>
+    <span class="trow-name">test_qa15_no_sensitive_endpoint_exposed</span>
+    <span class="trow-params">[/config.json, config json] · BASE_URL</span>
+    <span class="trow-dur">0.70s</span>
+  </summary>
+  <div class="trow-details">
+    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Sensitive endpoints must NOT return 2xx with their content.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">[/config.json, config json] · BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">0.70s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa15_no_sensitive_endpoint_exposed</code></span></div>
+  </div>
+</details>
+
+<details class="trow pass">
+  <summary>
+    <span class="t-chip pass">✅ PASSED</span>
+    <span class="trow-name">test_qa15_no_sensitive_endpoint_exposed</span>
+    <span class="trow-params">[/swagger.json, swagger spec] · BASE_URL</span>
+    <span class="trow-dur">0.73s</span>
+  </summary>
+  <div class="trow-details">
+    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Sensitive endpoints must NOT return 2xx with their content.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">[/swagger.json, swagger spec] · BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">0.73s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa15_no_sensitive_endpoint_exposed</code></span></div>
+  </div>
+</details>
+
+<details class="trow pass">
+  <summary>
+    <span class="t-chip pass">✅ PASSED</span>
+    <span class="trow-name">test_qa15_no_sensitive_endpoint_exposed</span>
+    <span class="trow-params">[/api, docs, API docs index] · BASE_URL</span>
+    <span class="trow-dur">0.67s</span>
+  </summary>
+  <div class="trow-details">
+    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Sensitive endpoints must NOT return 2xx with their content.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">[/api, docs, API docs index] · BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">0.67s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa15_no_sensitive_endpoint_exposed</code></span></div>
+  </div>
+</details>
+
+<details class="trow pass">
+  <summary>
+    <span class="t-chip pass">✅ PASSED</span>
+    <span class="trow-name">test_qa15_no_sensitive_endpoint_exposed</span>
+    <span class="trow-params">[/.DS_Store, macOS metadata] · BASE_URL</span>
+    <span class="trow-dur">0.71s</span>
+  </summary>
+  <div class="trow-details">
+    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Sensitive endpoints must NOT return 2xx with their content.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">[/.DS_Store, macOS metadata] · BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">0.71s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa15_no_sensitive_endpoint_exposed</code></span></div>
+  </div>
+</details>
+
+<details class="trow pass">
+  <summary>
+    <span class="t-chip pass">✅ PASSED</span>
+    <span class="trow-name">test_qa15_404_does_not_leak_stacktrace</span>
+    <span class="trow-params">BASE_URL</span>
+    <span class="trow-dur">0.71s</span>
+  </summary>
+  <div class="trow-details">
+    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">A 404 page must not contain Python/Java/Node stacktraces or
+framework debug info.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">0.71s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa15_404_does_not_leak_stacktrace</code></span></div>
+  </div>
+</details>
+
+<details class="trow pass">
+  <summary>
+    <span class="t-chip pass">✅ PASSED</span>
+    <span class="trow-name">test_qa15_sequential_id_probe_no_oracle</span>
+    <span class="trow-params">[1] · BASE_URL</span>
+    <span class="trow-dur">1.03s</span>
+  </summary>
+  <div class="trow-details">
+    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Probing common /users/{id} or /api/users/{id} paths must NOT
+return a different response shape for valid vs invalid IDs (which
+would be a username-enumeration oracle).</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">[1] · BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">1.03s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa15_sequential_id_probe_no_oracle</code></span></div>
+  </div>
+</details>
+
+<details class="trow pass">
+  <summary>
+    <span class="t-chip pass">✅ PASSED</span>
+    <span class="trow-name">test_qa15_sequential_id_probe_no_oracle</span>
+    <span class="trow-params">[2] · BASE_URL</span>
+    <span class="trow-dur">0.99s</span>
+  </summary>
+  <div class="trow-details">
+    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Probing common /users/{id} or /api/users/{id} paths must NOT
+return a different response shape for valid vs invalid IDs (which
+would be a username-enumeration oracle).</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">[2] · BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">0.99s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa15_sequential_id_probe_no_oracle</code></span></div>
+  </div>
+</details>
+
+<details class="trow pass">
+  <summary>
+    <span class="t-chip pass">✅ PASSED</span>
+    <span class="trow-name">test_qa15_sequential_id_probe_no_oracle</span>
+    <span class="trow-params">[999999] · BASE_URL</span>
+    <span class="trow-dur">1.06s</span>
+  </summary>
+  <div class="trow-details">
+    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Probing common /users/{id} or /api/users/{id} paths must NOT
+return a different response shape for valid vs invalid IDs (which
+would be a username-enumeration oracle).</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">[999999] · BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">1.06s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa15_sequential_id_probe_no_oracle</code></span></div>
+  </div>
+</details>
+
+<details class="trow pass">
+  <summary>
+    <span class="t-chip pass">✅ PASSED</span>
+    <span class="trow-name">test_qa15_sequential_id_probe_no_oracle</span>
+    <span class="trow-params">[00000000, 0000, 0000, 0000, 000000000001] · BASE_URL</span>
+    <span class="trow-dur">0.99s</span>
+  </summary>
+  <div class="trow-details">
+    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Probing common /users/{id} or /api/users/{id} paths must NOT
+return a different response shape for valid vs invalid IDs (which
+would be a username-enumeration oracle).</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">[00000000, 0000, 0000, 0000, 000000000001] · BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">0.99s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa15_sequential_id_probe_no_oracle</code></span></div>
+  </div>
+</details>
+
+<details class="trow pass">
+  <summary>
+    <span class="t-chip pass">✅ PASSED</span>
+    <span class="trow-name">test_qa15_options_method_does_not_leak_methods</span>
+    <span class="trow-params">BASE_URL</span>
+    <span class="trow-dur">0.68s</span>
+  </summary>
+  <div class="trow-details">
+    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">An OPTIONS preflight must not return wildcard methods like
+TRACE, DELETE on the root that could enable cross-site tracing.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">0.68s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa15_options_method_does_not_leak_methods</code></span></div>
+  </div>
+</details>
+
+<details class="trow fail">
+  <summary>
+    <span class="t-chip fail">❌ FAILED</span>
+    <span class="trow-name">test_qa15_https_enforced</span>
+    <span class="trow-params">BASE_URL</span>
+    <span class="trow-dur">—</span>
+  </summary>
+  <div class="trow-details">
+    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">The HTTP version of BASE_URL must redirect to HTTPS.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">—</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa15_https_enforced</code></span></div><div class="td-row"><span class="td-lbl exp">Expected:</span><span class="td-val">The HTTP version of BASE_URL must redirect to HTTPS.</span></div><div class="td-row"><span class="td-lbl act">What happened:</span><span class="td-val">HTTP request to http://dev.prowhats.com/en did not redirect to HTTPS. Final URL: http://dev.prowhats.com/en</span></div><div class="td-row"><span class="td-lbl">Bug ticket:</span><span class="td-val"><a href="#QA-15 -001">QA-15 -001</a> — see full details below</span></div>
+  </div>
+</details>
+  </div>
+</div>
+</div>
+
+<!-- Coverage Gaps -->
+<div class="sec-title" style="margin-top:40px">Coverage Gaps <span class="count">AI Analysis</span></div>
+<p style="color:var(--muted)">No gap analysis available.</p>
+
+<!-- Footer with author/contact card -->
+<div class="footer-wrap">
+  <div style="color:var(--muted);font-size:12px;margin-bottom:6px">
+    Built by Rakib Santo
+  </div>
+  <div class="contact-card">
+    <div class="name">Rakib Santo</div>
+    <div class="title">Software QA Engineer (II) · Sofof Tech</div>
+    <div class="links">
+      <a href="https://linkedin.com/in/md-rakibsanto" target="_blank" rel="noopener">💼 LinkedIn</a>
+    </div>
+  </div>
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+function toggleSpec(id){
+  var body=document.getElementById(id);
+  var btn=body.previousElementSibling;
+  var arrow=btn.querySelector('.spec-blk-toggle');
+  if(body.classList.contains('open')){
+    body.classList.remove('open');arrow.textContent='▶ Show tests';
+  }else{
+    body.classList.add('open');arrow.textContent='▼ Hide tests';
+  }
+}
+function toggleErr(id){
+  var el=document.getElementById(id);
+  var btn=el.previousElementSibling;
+  if(el.classList.contains('open')){el.classList.remove('open');btn.querySelector('span').textContent='▶ Show error details';}
+  else{el.classList.add('open');btn.querySelector('span').textContent='▼ Hide error details';}
+}
+function toggleEv(id){
+  var el=document.getElementById(id);
+  var btn=el.previousElementSibling;
+  var arrow=btn.querySelectorAll('span')[1];
+  if(el.classList.contains('open')){el.classList.remove('open');arrow.textContent='▶ Show';}
+  else{el.classList.add('open');arrow.textContent='▼ Hide';}
+}
+function openShot(src){document.getElementById('lb-img').src=src;document.getElementById('lb').classList.add('show');}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')document.getElementById('lb').classList.remove('show');});
+
+// ── Filter state & DOM wiring ─────────────────────────────────────────────
+function applyTestFilter(mode){
+  // mode = "all" | "passed" | "failed"
+  var rows = document.querySelectorAll('#spec-details .trow');
+  rows.forEach(function(r){
+    var isPass = r.classList.contains('pass');
+    var isFail = r.classList.contains('fail');
+    var match  = (mode === 'all') ||
+                 (mode === 'passed' && isPass) ||
+                 (mode === 'failed' && isFail);
+    r.dataset.hidden = match ? '0' : '1';
+  });
+  // Also hide spec-blk wrappers that have no visible rows
+  document.querySelectorAll('.spec-blk').forEach(function(blk){
+    var visible = blk.querySelectorAll('.trow:not([data-hidden="1"])').length;
+    blk.dataset.hidden = visible === 0 ? '1' : '0';
+    if(visible > 0 && blk.querySelector('.spec-blk-body')){
+      blk.querySelector('.spec-blk-body').classList.add('open');
+      var t = blk.querySelector('.spec-blk-toggle');
+      if(t) t.textContent = '▼ Hide tests';
+    }
+  });
+  // Update active button
+  document.querySelectorAll('[data-test-filter]').forEach(function(b){
+    b.classList.toggle('active', b.dataset.testFilter === mode);
+  });
+}
+
+function applyTestSearch(q){
+  q = (q || '').toLowerCase().trim();
+  document.querySelectorAll('#spec-details .trow').forEach(function(r){
+    if(!q){ r.dataset.hidden = '0'; return; }
+    var nm = (r.querySelector('.trow-name') || {}).textContent || '';
+    var match = nm.toLowerCase().indexOf(q) !== -1;
+    r.dataset.hidden = match ? '0' : '1';
+  });
+  document.querySelectorAll('.spec-blk').forEach(function(blk){
+    var visible = blk.querySelectorAll('.trow:not([data-hidden="1"])').length;
+    blk.dataset.hidden = visible === 0 ? '1' : '0';
+    if(q && visible > 0 && blk.querySelector('.spec-blk-body')){
+      blk.querySelector('.spec-blk-body').classList.add('open');
+    }
+  });
+}
+
+function applyBugFilter(sev){
+  // sev = "all" | "CRITICAL"|"HIGH"|"MEDIUM"|"LOW" (severity)
+  //       | "P0"|"P1"|"P2"|"P3" (priority)
+  document.querySelectorAll('#bug-list .bug-card').forEach(function(c){
+    if(sev === 'all'){ c.dataset.hidden = '0'; return; }
+    var match;
+    if(/^P[0-3]$/.test(sev)){
+      // Priority filter — uses data-priority attribute on the card
+      match = c.dataset.priority === sev;
+    } else {
+      // Severity filter — looks for a matching badge class
+      match = c.querySelector('.badge.' + sev) !== null;
+    }
+    c.dataset.hidden = match ? '0' : '1';
+  });
+  document.querySelectorAll('[data-bug-filter]').forEach(function(b){
+    b.classList.toggle('active', b.dataset.bugFilter === sev);
+  });
+}
+
+function expandAllTests(open){
+  document.querySelectorAll('#spec-details .trow').forEach(function(d){
+    if(open) d.setAttribute('open',''); else d.removeAttribute('open');
+  });
+  document.querySelectorAll('#spec-details .spec-blk-body').forEach(function(b){
+    b.classList.toggle('open', !!open);
+    var arrow = b.previousElementSibling && b.previousElementSibling.querySelector('.spec-blk-toggle');
+    if(arrow) arrow.textContent = open ? '▼ Hide tests' : '▶ Show tests';
+  });
+}
+
+function handleHash(){
+  var h = (location.hash || '').toLowerCase();
+  if(h === '#passed') applyTestFilter('passed');
+  else if(h === '#failed') applyTestFilter('failed');
+  else if(h === '#all-tests' || h === '#tests') applyTestFilter('all');
+  else if(h === '#bugs') applyBugFilter('all');
+  else if(h.startsWith('#bug-')){
+    var sev = h.replace('#bug-','').toUpperCase();
+    applyBugFilter(sev);
+  }
+}
+
+// Wire up clicks on any `.stat[data-filter]` card to set the appropriate filter
+document.addEventListener('click', function(e){
+  var stat = e.target.closest('.stat[data-filter]');
+  if(stat){
+    var f = stat.dataset.filter;
+    if(f === 'passed' || f === 'failed' || f === 'all'){
+      applyTestFilter(f);
+      // Open spec blocks so the filtered tests are visible
+      document.querySelectorAll('.spec-blk-body').forEach(function(b){
+        b.classList.add('open');
+        var ar=b.previousElementSibling && b.previousElementSibling.querySelector('.spec-blk-toggle');
+        if(ar) ar.textContent='▼ Hide tests';
+      });
+    }
+    if(f === 'bugs') applyBugFilter('all');
+  }
+  var fbtn = e.target.closest('[data-test-filter]');
+  if(fbtn){ applyTestFilter(fbtn.dataset.testFilter); }
+  var bbtn = e.target.closest('[data-bug-filter]');
+  if(bbtn){ applyBugFilter(bbtn.dataset.bugFilter); }
+  var act = e.target.closest('[data-action]');
+  if(act){
+    if(act.dataset.action === 'expand-all')   expandAllTests(true);
+    if(act.dataset.action === 'collapse-all') expandAllTests(false);
+  }
+});
+
+document.addEventListener('input', function(e){
+  var s = e.target.closest('[data-search]');
+  if(s){ applyTestSearch(s.value); }
+});
+
+window.addEventListener('hashchange', handleHash);
+window.addEventListener('DOMContentLoaded', handleHash);
+</script>
+</body>
+</html>
