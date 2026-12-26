@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>QA Bug Report — 2026-12-25 09:05:56</title>
+<title>QA Bug Report — 2026-12-26 08:42:59</title>
 <style>
 /* ── Reset & base ── */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -590,7 +590,7 @@ tr:hover td{background:#1c2333}
       </div>
     </div>
     <div class="hdr-meta">
-      <div><b>Date:</b> 2026-12-25 09:05:56</div>
+      <div><b>Date:</b> 2026-12-26 08:42:59</div>
       <div><b>Target:</b> </div>
       <div><b>AI Model:</b> unknown (local · no API key)</div>
       <div><b>Browser:</b> Chromium (headless)</div>
@@ -705,8 +705,8 @@ tr:hover td{background:#1c2333}
       <div class="bug-meta">
         <span>🔗 <a href="" target="_blank"></a></span>
         <span>🧪 <code>test_qa15_https_enforced</code></span>
-        <span>🕐 2026-12-25 09:05:55</span>
-        <span>⏱ 0.39s</span>
+        <span>🕐 2026-12-26 08:42:59</span>
+        <span>⏱ 0.47s</span>
         
         
       </div>
@@ -765,16 +765,16 @@ tr:hover td{background:#1c2333}
 </button>
 <div class="err-body" id="err-1">
   <pre style="margin-top:8px"><strong style="color:var(--c-critical)">E   assert False
-E    +  where False = &lt;built-in method startswith of str object at 0x7f69a5069ca0&gt;('https://')
-E    +    where &lt;built-in method startswith of str object at 0x7f69a5069ca0&gt; = 'http://dev.prowhats.com/en'.startswith
+E    +  where False = &lt;built-in method startswith of str object at 0x7f7e4d42dca0&gt;('https://')
+E    +    where &lt;built-in method startswith of str object at 0x7f7e4d42dca0&gt; = 'http://dev.prowhats.com/en'.startswith
 E    +      where 'http://dev.prowhats.com/en' = &lt;APIResponse url='http://dev.prowhats.com/en' status=200 status_text='OK'&gt;.url</strong>
 
 tests/test_qa_comprehensive.py:2852: in test_qa15_https_enforced
     assert resp.url.startswith(&quot;https://&quot;), (
 E   AssertionError: HTTP request to http://dev.prowhats.com/en did not redirect to HTTPS. Final URL: http://dev.prowhats.com/en
 E   assert False
-E    +  where False = &lt;built-in method startswith of str object at 0x7f69a5069ca0&gt;('https://')
-E    +    where &lt;built-in method startswith of str object at 0x7f69a5069ca0&gt; = 'http://dev.prowhats.com/en'.startswith
+E    +  where False = &lt;built-in method startswith of str object at 0x7f7e4d42dca0&gt;('https://')
+E    +    where &lt;built-in method startswith of str object at 0x7f7e4d42dca0&gt; = 'http://dev.prowhats.com/en'.startswith
 E    +      where 'http://dev.prowhats.com/en' = &lt;APIResponse url='http://dev.prowhats.com/en' status=200 status_text='OK'&gt;.url</pre>
 </div>
     
@@ -841,10 +841,10 @@ E    +      where 'http://dev.prowhats.com/en' = &lt;APIResponse url='http://dev
     <span class="t-chip pass">✅ PASSED</span>
     <span class="trow-name">test_qa15_no_sensitive_endpoint_exposed</span>
     <span class="trow-params">[/.env, env file] · BASE_URL</span>
-    <span class="trow-dur">0.72s</span>
+    <span class="trow-dur">0.95s</span>
   </summary>
   <div class="trow-details">
-    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Sensitive endpoints must NOT return 2xx with their content.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">[/.env, env file] · BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">0.72s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa15_no_sensitive_endpoint_exposed</code></span></div>
+    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Sensitive endpoints must NOT return 2xx with their content.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">[/.env, env file] · BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">0.95s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa15_no_sensitive_endpoint_exposed</code></span></div>
   </div>
 </details>
 
@@ -853,10 +853,10 @@ E    +      where 'http://dev.prowhats.com/en' = &lt;APIResponse url='http://dev
     <span class="t-chip pass">✅ PASSED</span>
     <span class="trow-name">test_qa15_no_sensitive_endpoint_exposed</span>
     <span class="trow-params">[/.git/config, git config] · BASE_URL</span>
-    <span class="trow-dur">0.70s</span>
+    <span class="trow-dur">0.94s</span>
   </summary>
   <div class="trow-details">
-    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Sensitive endpoints must NOT return 2xx with their content.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">[/.git/config, git config] · BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">0.70s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa15_no_sensitive_endpoint_exposed</code></span></div>
+    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Sensitive endpoints must NOT return 2xx with their content.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">[/.git/config, git config] · BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">0.94s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa15_no_sensitive_endpoint_exposed</code></span></div>
   </div>
 </details>
 
@@ -865,10 +865,10 @@ E    +      where 'http://dev.prowhats.com/en' = &lt;APIResponse url='http://dev
     <span class="t-chip pass">✅ PASSED</span>
     <span class="trow-name">test_qa15_no_sensitive_endpoint_exposed</span>
     <span class="trow-params">[/admin, admin panel] · BASE_URL</span>
-    <span class="trow-dur">0.73s</span>
+    <span class="trow-dur">0.95s</span>
   </summary>
   <div class="trow-details">
-    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Sensitive endpoints must NOT return 2xx with their content.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">[/admin, admin panel] · BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">0.73s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa15_no_sensitive_endpoint_exposed</code></span></div>
+    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Sensitive endpoints must NOT return 2xx with their content.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">[/admin, admin panel] · BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">0.95s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa15_no_sensitive_endpoint_exposed</code></span></div>
   </div>
 </details>
 
@@ -877,10 +877,10 @@ E    +      where 'http://dev.prowhats.com/en' = &lt;APIResponse url='http://dev
     <span class="t-chip pass">✅ PASSED</span>
     <span class="trow-name">test_qa15_no_sensitive_endpoint_exposed</span>
     <span class="trow-params">[/wp, admin, WordPress admin] · BASE_URL</span>
-    <span class="trow-dur">0.68s</span>
+    <span class="trow-dur">0.92s</span>
   </summary>
   <div class="trow-details">
-    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Sensitive endpoints must NOT return 2xx with their content.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">[/wp, admin, WordPress admin] · BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">0.68s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa15_no_sensitive_endpoint_exposed</code></span></div>
+    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Sensitive endpoints must NOT return 2xx with their content.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">[/wp, admin, WordPress admin] · BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">0.92s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa15_no_sensitive_endpoint_exposed</code></span></div>
   </div>
 </details>
 
@@ -889,10 +889,10 @@ E    +      where 'http://dev.prowhats.com/en' = &lt;APIResponse url='http://dev
     <span class="t-chip pass">✅ PASSED</span>
     <span class="trow-name">test_qa15_no_sensitive_endpoint_exposed</span>
     <span class="trow-params">[/phpinfo.php, phpinfo] · BASE_URL</span>
-    <span class="trow-dur">0.72s</span>
+    <span class="trow-dur">0.93s</span>
   </summary>
   <div class="trow-details">
-    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Sensitive endpoints must NOT return 2xx with their content.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">[/phpinfo.php, phpinfo] · BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">0.72s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa15_no_sensitive_endpoint_exposed</code></span></div>
+    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Sensitive endpoints must NOT return 2xx with their content.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">[/phpinfo.php, phpinfo] · BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">0.93s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa15_no_sensitive_endpoint_exposed</code></span></div>
   </div>
 </details>
 
@@ -901,10 +901,10 @@ E    +      where 'http://dev.prowhats.com/en' = &lt;APIResponse url='http://dev
     <span class="t-chip pass">✅ PASSED</span>
     <span class="trow-name">test_qa15_no_sensitive_endpoint_exposed</span>
     <span class="trow-params">[/server, status, Apache server, status] · BASE_URL</span>
-    <span class="trow-dur">0.70s</span>
+    <span class="trow-dur">0.94s</span>
   </summary>
   <div class="trow-details">
-    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Sensitive endpoints must NOT return 2xx with their content.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">[/server, status, Apache server, status] · BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">0.70s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa15_no_sensitive_endpoint_exposed</code></span></div>
+    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Sensitive endpoints must NOT return 2xx with their content.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">[/server, status, Apache server, status] · BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">0.94s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa15_no_sensitive_endpoint_exposed</code></span></div>
   </div>
 </details>
 
@@ -913,10 +913,10 @@ E    +      where 'http://dev.prowhats.com/en' = &lt;APIResponse url='http://dev
     <span class="t-chip pass">✅ PASSED</span>
     <span class="trow-name">test_qa15_no_sensitive_endpoint_exposed</span>
     <span class="trow-params">[/.aws/credentials, AWS credentials] · BASE_URL</span>
-    <span class="trow-dur">0.67s</span>
+    <span class="trow-dur">0.93s</span>
   </summary>
   <div class="trow-details">
-    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Sensitive endpoints must NOT return 2xx with their content.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">[/.aws/credentials, AWS credentials] · BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">0.67s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa15_no_sensitive_endpoint_exposed</code></span></div>
+    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Sensitive endpoints must NOT return 2xx with their content.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">[/.aws/credentials, AWS credentials] · BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">0.93s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa15_no_sensitive_endpoint_exposed</code></span></div>
   </div>
 </details>
 
@@ -925,10 +925,10 @@ E    +      where 'http://dev.prowhats.com/en' = &lt;APIResponse url='http://dev
     <span class="t-chip pass">✅ PASSED</span>
     <span class="trow-name">test_qa15_no_sensitive_endpoint_exposed</span>
     <span class="trow-params">[/config.json, config json] · BASE_URL</span>
-    <span class="trow-dur">0.67s</span>
+    <span class="trow-dur">0.90s</span>
   </summary>
   <div class="trow-details">
-    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Sensitive endpoints must NOT return 2xx with their content.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">[/config.json, config json] · BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">0.67s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa15_no_sensitive_endpoint_exposed</code></span></div>
+    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Sensitive endpoints must NOT return 2xx with their content.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">[/config.json, config json] · BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">0.90s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa15_no_sensitive_endpoint_exposed</code></span></div>
   </div>
 </details>
 
@@ -937,10 +937,10 @@ E    +      where 'http://dev.prowhats.com/en' = &lt;APIResponse url='http://dev
     <span class="t-chip pass">✅ PASSED</span>
     <span class="trow-name">test_qa15_no_sensitive_endpoint_exposed</span>
     <span class="trow-params">[/swagger.json, swagger spec] · BASE_URL</span>
-    <span class="trow-dur">0.71s</span>
+    <span class="trow-dur">0.91s</span>
   </summary>
   <div class="trow-details">
-    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Sensitive endpoints must NOT return 2xx with their content.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">[/swagger.json, swagger spec] · BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">0.71s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa15_no_sensitive_endpoint_exposed</code></span></div>
+    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Sensitive endpoints must NOT return 2xx with their content.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">[/swagger.json, swagger spec] · BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">0.91s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa15_no_sensitive_endpoint_exposed</code></span></div>
   </div>
 </details>
 
@@ -949,10 +949,10 @@ E    +      where 'http://dev.prowhats.com/en' = &lt;APIResponse url='http://dev
     <span class="t-chip pass">✅ PASSED</span>
     <span class="trow-name">test_qa15_no_sensitive_endpoint_exposed</span>
     <span class="trow-params">[/api, docs, API docs index] · BASE_URL</span>
-    <span class="trow-dur">0.70s</span>
+    <span class="trow-dur">0.94s</span>
   </summary>
   <div class="trow-details">
-    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Sensitive endpoints must NOT return 2xx with their content.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">[/api, docs, API docs index] · BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">0.70s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa15_no_sensitive_endpoint_exposed</code></span></div>
+    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Sensitive endpoints must NOT return 2xx with their content.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">[/api, docs, API docs index] · BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">0.94s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa15_no_sensitive_endpoint_exposed</code></span></div>
   </div>
 </details>
 
@@ -961,10 +961,10 @@ E    +      where 'http://dev.prowhats.com/en' = &lt;APIResponse url='http://dev
     <span class="t-chip pass">✅ PASSED</span>
     <span class="trow-name">test_qa15_no_sensitive_endpoint_exposed</span>
     <span class="trow-params">[/.DS_Store, macOS metadata] · BASE_URL</span>
-    <span class="trow-dur">0.71s</span>
+    <span class="trow-dur">0.89s</span>
   </summary>
   <div class="trow-details">
-    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Sensitive endpoints must NOT return 2xx with their content.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">[/.DS_Store, macOS metadata] · BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">0.71s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa15_no_sensitive_endpoint_exposed</code></span></div>
+    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Sensitive endpoints must NOT return 2xx with their content.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">[/.DS_Store, macOS metadata] · BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">0.89s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa15_no_sensitive_endpoint_exposed</code></span></div>
   </div>
 </details>
 
@@ -973,11 +973,11 @@ E    +      where 'http://dev.prowhats.com/en' = &lt;APIResponse url='http://dev
     <span class="t-chip pass">✅ PASSED</span>
     <span class="trow-name">test_qa15_404_does_not_leak_stacktrace</span>
     <span class="trow-params">BASE_URL</span>
-    <span class="trow-dur">0.72s</span>
+    <span class="trow-dur">0.91s</span>
   </summary>
   <div class="trow-details">
     <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">A 404 page must not contain Python/Java/Node stacktraces or
-framework debug info.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">0.72s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa15_404_does_not_leak_stacktrace</code></span></div>
+framework debug info.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">0.91s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa15_404_does_not_leak_stacktrace</code></span></div>
   </div>
 </details>
 
@@ -986,12 +986,12 @@ framework debug info.</span></div><div class="td-row"><span class="td-lbl">Test 
     <span class="t-chip pass">✅ PASSED</span>
     <span class="trow-name">test_qa15_sequential_id_probe_no_oracle</span>
     <span class="trow-params">[1] · BASE_URL</span>
-    <span class="trow-dur">1.01s</span>
+    <span class="trow-dur">1.36s</span>
   </summary>
   <div class="trow-details">
     <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Probing common /users/{id} or /api/users/{id} paths must NOT
 return a different response shape for valid vs invalid IDs (which
-would be a username-enumeration oracle).</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">[1] · BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">1.01s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa15_sequential_id_probe_no_oracle</code></span></div>
+would be a username-enumeration oracle).</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">[1] · BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">1.36s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa15_sequential_id_probe_no_oracle</code></span></div>
   </div>
 </details>
 
@@ -1000,12 +1000,12 @@ would be a username-enumeration oracle).</span></div><div class="td-row"><span c
     <span class="t-chip pass">✅ PASSED</span>
     <span class="trow-name">test_qa15_sequential_id_probe_no_oracle</span>
     <span class="trow-params">[2] · BASE_URL</span>
-    <span class="trow-dur">1.05s</span>
+    <span class="trow-dur">1.38s</span>
   </summary>
   <div class="trow-details">
     <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Probing common /users/{id} or /api/users/{id} paths must NOT
 return a different response shape for valid vs invalid IDs (which
-would be a username-enumeration oracle).</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">[2] · BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">1.05s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa15_sequential_id_probe_no_oracle</code></span></div>
+would be a username-enumeration oracle).</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">[2] · BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">1.38s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa15_sequential_id_probe_no_oracle</code></span></div>
   </div>
 </details>
 
@@ -1014,12 +1014,12 @@ would be a username-enumeration oracle).</span></div><div class="td-row"><span c
     <span class="t-chip pass">✅ PASSED</span>
     <span class="trow-name">test_qa15_sequential_id_probe_no_oracle</span>
     <span class="trow-params">[999999] · BASE_URL</span>
-    <span class="trow-dur">1.00s</span>
+    <span class="trow-dur">1.35s</span>
   </summary>
   <div class="trow-details">
     <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Probing common /users/{id} or /api/users/{id} paths must NOT
 return a different response shape for valid vs invalid IDs (which
-would be a username-enumeration oracle).</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">[999999] · BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">1.00s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa15_sequential_id_probe_no_oracle</code></span></div>
+would be a username-enumeration oracle).</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">[999999] · BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">1.35s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa15_sequential_id_probe_no_oracle</code></span></div>
   </div>
 </details>
 
@@ -1028,12 +1028,12 @@ would be a username-enumeration oracle).</span></div><div class="td-row"><span c
     <span class="t-chip pass">✅ PASSED</span>
     <span class="trow-name">test_qa15_sequential_id_probe_no_oracle</span>
     <span class="trow-params">[00000000, 0000, 0000, 0000, 000000000001] · BASE_URL</span>
-    <span class="trow-dur">1.00s</span>
+    <span class="trow-dur">1.37s</span>
   </summary>
   <div class="trow-details">
     <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Probing common /users/{id} or /api/users/{id} paths must NOT
 return a different response shape for valid vs invalid IDs (which
-would be a username-enumeration oracle).</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">[00000000, 0000, 0000, 0000, 000000000001] · BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">1.00s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa15_sequential_id_probe_no_oracle</code></span></div>
+would be a username-enumeration oracle).</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">[00000000, 0000, 0000, 0000, 000000000001] · BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">1.37s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa15_sequential_id_probe_no_oracle</code></span></div>
   </div>
 </details>
 
@@ -1042,11 +1042,11 @@ would be a username-enumeration oracle).</span></div><div class="td-row"><span c
     <span class="t-chip pass">✅ PASSED</span>
     <span class="trow-name">test_qa15_options_method_does_not_leak_methods</span>
     <span class="trow-params">BASE_URL</span>
-    <span class="trow-dur">0.69s</span>
+    <span class="trow-dur">0.96s</span>
   </summary>
   <div class="trow-details">
     <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">An OPTIONS preflight must not return wildcard methods like
-TRACE, DELETE on the root that could enable cross-site tracing.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">0.69s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa15_options_method_does_not_leak_methods</code></span></div>
+TRACE, DELETE on the root that could enable cross-site tracing.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">0.96s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa15_options_method_does_not_leak_methods</code></span></div>
   </div>
 </details>
 
