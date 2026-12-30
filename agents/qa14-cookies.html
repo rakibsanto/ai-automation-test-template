@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>QA Bug Report — 2026-12-29 09:42:18</title>
+<title>QA Bug Report — 2026-12-30 09:34:04</title>
 <style>
 /* ── Reset & base ── */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -590,7 +590,7 @@ tr:hover td{background:#1c2333}
       </div>
     </div>
     <div class="hdr-meta">
-      <div><b>Date:</b> 2026-12-29 09:42:18</div>
+      <div><b>Date:</b> 2026-12-30 09:34:04</div>
       <div><b>Target:</b> </div>
       <div><b>AI Model:</b> unknown (local · no API key)</div>
       <div><b>Browser:</b> Chromium (headless)</div>
@@ -603,12 +603,12 @@ tr:hover td{background:#1c2333}
 
 <!-- Stats — every card is clickable; jumps to a filtered section -->
 <div class="stats">
-  <a href="#bugs"        class="stat critical" data-filter="bugs"     title="Show CRITICAL bug tickets"><div class="label">Critical</div><div class="val">0</div></a>
+  <a href="#bugs"        class="stat critical" data-filter="bugs"     title="Show CRITICAL bug tickets"><div class="label">Critical</div><div class="val">1</div></a>
   <a href="#bugs"        class="stat high"     data-filter="bugs"     title="Show HIGH bug tickets"><div class="label">High</div>    <div class="val">0</div></a>
   <a href="#bugs"        class="stat medium"   data-filter="bugs"     title="Show MEDIUM bug tickets"><div class="label">Medium</div>  <div class="val">0</div></a>
   <a href="#bugs"        class="stat low"      data-filter="bugs"     title="Show LOW bug tickets"><div class="label">Low</div>     <div class="val">0</div></a>
-  <a href="#tests"       class="stat pass"     data-filter="passed"   title="Show only PASSED tests"><div class="label">Passed</div>  <div class="val">3</div></a>
-  <a href="#tests"       class="stat fail"     data-filter="failed"   title="Show only FAILED tests"><div class="label">Failed</div>  <div class="val">0</div></a>
+  <a href="#tests"       class="stat pass"     data-filter="passed"   title="Show only PASSED tests"><div class="label">Passed</div>  <div class="val">2</div></a>
+  <a href="#tests"       class="stat fail"     data-filter="failed"   title="Show only FAILED tests"><div class="label">Failed</div>  <div class="val">1</div></a>
   <a href="#tests"       class="stat total"    data-filter="all"      title="Show all tests"><div class="label">Total Tests</div><div class="val">3</div></a>
 </div>
 
@@ -617,7 +617,7 @@ tr:hover td{background:#1c2333}
   <div class="pstrip-item p0" onclick="applyBugFilter('P0')"
        title="P0 Highest · 24h SLA · Expedite section — hotfix immediately">
     <div class="pstrip-label">P0 · Highest</div>
-    <div class="pstrip-val">0</div>
+    <div class="pstrip-val">1</div>
     <div class="pstrip-sla">⏱ 24h SLA &nbsp;·&nbsp; 🎯 Expedite</div>
   </div>
   <div class="pstrip-item p1" onclick="applyBugFilter('P1')"
@@ -643,34 +643,168 @@ tr:hover td{background:#1c2333}
 <!-- Cluster summary — groups bugs by root cause (e.g. 6 missing-headers
      finding share '1 root cause: security headers') -->
 
+<div class="cluster-summary" id="clusters">
+  <div class="sec-title" style="margin:24px 0 12px">
+    🎯 Root-Cause Summary <span class="count">1 clusters</span>
+  </div>
+  <div class="cluster-headline">1 bug ticket(s) → <strong>1 unique root cause(s)</strong></div>
+  <div class="cluster-list">
+<div class="cluster-row">
+  <div class="cluster-meta">
+    <span class="badge CRITICAL">CRITICAL</span>
+    <span class="badge P0">P0</span>
+    <span class="cluster-count">1× affected</span>
+    
+  </div>
+  <div class="cluster-title">Uncategorized failure</div>
+  <div class="cluster-tickets"><a href="#QA-14 -001" class="cluster-bug-link">QA-14 -001</a></div>
+</div></div>
+  <div class="cluster-help">
+    Bugs sharing a root cause are grouped here so you fix one thing
+    instead of N. Click any ticket ID to jump to its full bug card below.
+  </div>
+</div>
 
 <!-- Extra section: cross-spec inconsistencies, etc. -->
 
 
 <!-- Bug Tickets -->
 <div class="sec-title" id="bugs">
-  Bug Tickets <span class="count">0</span>
+  Bug Tickets <span class="count">1</span>
 </div>
 
 <!-- Bug-tickets filters — by severity or by priority level -->
 <div class="filter-bar bug-filter-bar" id="bug-filter-bar">
   <span class="filter-lbl">Severity:</span>
-  <button class="fbtn active" data-bug-filter="all">All (0)</button>
-  <button class="fbtn fbtn-critical" data-bug-filter="CRITICAL">Critical (0)</button>
+  <button class="fbtn active" data-bug-filter="all">All (1)</button>
+  <button class="fbtn fbtn-critical" data-bug-filter="CRITICAL">Critical (1)</button>
   <button class="fbtn fbtn-high"     data-bug-filter="HIGH">High (0)</button>
   <button class="fbtn fbtn-medium"   data-bug-filter="MEDIUM">Medium (0)</button>
   <button class="fbtn fbtn-low"      data-bug-filter="LOW">Low (0)</button>
 </div>
 <div class="filter-bar" style="margin-top:6px">
   <span class="filter-lbl">Priority:</span>
-  <button class="fbtn" data-bug-filter="P0" title="P0 Highest — 24h SLA — Expedite">P0 Highest (0)</button>
+  <button class="fbtn" data-bug-filter="P0" title="P0 Highest — 24h SLA — Expedite">P0 Highest (1)</button>
   <button class="fbtn" data-bug-filter="P1" title="P1 High — 2-3 days — Expedite">P1 High (0)</button>
   <button class="fbtn" data-bug-filter="P2" title="P2 Medium — This sprint">P2 Medium (0)</button>
   <button class="fbtn" data-bug-filter="P3" title="P3 Low — Backlog">P3 Low (0)</button>
 </div>
 
 <div id="bug-list">
-<p style="color:var(--muted);text-align:center;padding:24px">No bugs detected — all tests passed.</p>
+
+<div class="bug-card" id="QA-14 -001" data-priority="P0">
+  <div class="bug-card-hdr">
+    <div>
+      <div class="left">
+        <span class="bug-id">QA-14 -001</span>
+        <span class="badge CRITICAL">CRITICAL</span>
+        <span class="badge P0">P0</span>
+        
+      </div>
+      <div class="bug-title">Failed: Test qa14 no cookie with excessive lifetime</div>
+      <div class="bug-meta">
+        <span>🔗 <a href="" target="_blank"></a></span>
+        <span>🧪 <code>test_qa14_no_cookie_with_excessive_lifetime</code></span>
+        <span>🕐 2026-12-30 09:34:03</span>
+        <span>⏱ 15.01s</span>
+        
+        
+      </div>
+    </div>
+  </div>
+  <div class="bug-body">
+    
+    
+<div class="info-block analysis" style="margin-bottom:16px">
+  <div class="ib-label">📋 What this test was checking</div>
+  <div>Cookies should not persist &gt;1 year — privacy + breach exposure — verified against the staging site.</div>
+</div>
+    
+<div class="info-block analysis" style="margin-bottom:16px">
+  <div class="ib-label">🧪 Test data used</div>
+  <div style="font-family:'SF Mono',monospace;color:#a371f7;font-size:12px">
+    BASE_URL
+  </div>
+</div>
+    
+<div style="margin-bottom:16px">
+  <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;
+              color:var(--muted);margin-bottom:8px">Steps to Reproduce</div>
+  <ol class="steps"><li>Open a browser and go to the test URL</li><li>Observe the result: it does NOT match what the test expected (see Actual Behavior)</li></ol>
+</div>
+    
+<div class="two-col">
+  <div class="info-block expected">
+    <div class="ib-label">✓ What should happen</div>
+    <div>Cookies should not persist &gt;1 year — privacy + breach exposure.</div>
+  </div>
+  <div class="info-block actual">
+    <div class="ib-label">✗ What actually happened</div>
+    <div>The test could not load the page within 15000ms — the server is too slow or unreachable.</div>
+  </div>
+</div>
+    
+<div class="shot-wrap">
+  <div class="shot-label">Proof of Concept — Screenshot (annotated with bug)</div>
+  <img class="screenshot" src="data:image/png;base64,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j3/MHDSoWVvB8eMH3nNPUv08kD106OChQ7OOP/7AU69jxyF/+EPuiBF1M1F6et6ZZ3Y65ZT3v/rVnQsXHvoX99MToUP//v1vvTVz0KA9GzcWTpoUDpY9dOjR//3fadnZ637/+5adQxI85Hfsr3/drv6wVBAEqTk5uSNH5o4c2X3ChPnf/vaeDRsO+JSbOUDOsGHH/PrX6fn50buAWccdl3XccT2+/e1FN9wQPd82PbbMQYOGPvdcZOegbivQvXu77t1zhg/v9d3vfnDxxTHdofDQzgMxvQTxTcPaQ7ryb3pu2d9343umMa2R4tTYhrU5a+m414TxLaQJrn7jXlpbdVRteVk+CAvyIV+W45NTv+0OgiD6qrTytWtrq6oi+Zo1ZEhyWlpNZWVMA8c68hZ5oRPf+jRnVtm9evWSH/7w6AceiLxd9IWf/ezDa68NgqDwmmvq6jcIVk+ZEl2/mYMGHfPQQ5FYqNtZysvLycvLOeGE9r16Lb399jhm1JgGLrj44oF33x2uISOTLns/K5nWG3Ord0wbWa6S09Pzzz8/ctlnEARVO3dunjo1kRFmRx0BLXn//QT/vE+NbZ/7PO9P13PPTenYMfJ484svBrW1m156KTy60/W885q70hk+PHxcU16++5NPDu2LlZSc3LFfv7qVeHX1jvo3IVtcybx50Suvhvsrh0Knk08OamtnnXnmGwMHfnzbbZF9prTc3KMffDA8eLk/uz76aOlPf/rueee9NWzY9P79Z5500sp7742MoV337pGzA8rXry/6xz/qjhafcUb0OiW/foap2bMnvAVdmLIZ3btHTrZPzcrqGLXXGMZw+GDPpk373ru700knpWZnz//mN98YPPj1wsLwrZtGDr337XvUnXdGdr8qt2+f+41vTB8wYN5llxWMHx95/6GpqXfKKalZWXPOPXfG0KHhRig5PT3cSs3/9rdfLyzcuWBB+CORvyfyX2sf8+500kkVmzfPPPnkmSefvHvlyrrdzXHjCidN+uShh2YMGTL3kkvCv6HPTTc1OkMmMofEf+jwiCOO/93vInNLZVHR/O98543Bg+dddlllUVFka3rcI480etffA77u+w7QrqDguMcei+zwVW7bNu/yy6cPGPDehRdG3uJOzcw8esqU8GqRA46tz/XXR/Y/di1aNGvMmOn9+781fPh7F164/I47drz7btCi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AAAAAQwAAAACGAAAAAQwAAAACGAAAAAQwAAAAAhgAAAAEMAAAAAggAEAAEAAAwAAgAAGAAAAAQwAAAACGAAAAAQwAAAACGAAAAAEMAAAAAhgAAAAEMAAAAAggAEAAEAAAwAAgAAGAAAAAQwAAAACGAAAAAQwAAAAAhgAAAAEMAAAAAhgAAAAEMAAAAAggAEAAEAAAwAAgAAGAAAAAQwAAAACGAAAAAEMAAAAAhgAAAAEMAAAAAhgAAAAEMAAAAAggAEAAEAAAwAAgAAGAAAAAQwAAIAABgAAAAEMAAAAAhgAAAAEMAAAAAhgAAAAEMAAAAAggAEAAEAAAwAAgAAGAABAAAMAAIAABgAAAAEMAAAAAhgAAAAEMAAAAAhgAAAAEMAAAAAggAEAAEAAAwAAIIABAABAAAMAAIAABgAAAAEMAAAAAhgAAAAEMAAAAAhgAAAAEMAAAAAggAEAABDAAAAAIIABAABAAAMAAIAABgAAAAEMAAAAAhgAAAAEMAAAAAhgAAAABLBJAAAAgAAGAAAAAQwAAAACGAAAAAQwAAAACGAAAAAQwAAAACCAAQAAQAADAAAggAEAAEAAAwAAgAAGAAAAAQwAAAACGAAAAAQwAAAACGAAAAAQwAAAACCAAQAAEMAAAAAggAEAAEAAAwAAgAAGAAAAAQwAAAACGAAAAAQwAAAACGAAAAAQwAAAAAhgAAAAEMAAAAAggAEAAEAAAwAAgAAGAAAAAQwAAAACGAAAAAQwAAAACGAAAAAEMAAAAAhgAAAAEMAAAAAggAEAAEAAAwAAgAAGAAAAAQwAAAACGAAAAAQwAAAAAhgAAAAEMAAAAAhgAAAAEMAAAAAggAEAAEAAAwAAgAAGAAAAAQwAAAACGAAAAAEMAAAAAhgAAAAEMAAAAAhgAAAAEMAAAAAggAEAAEAAAwAAgAAGAAAAAQwAAIAABgAAAAEMAAAAAhgAAAAEMAAAAAhgAAAAEMAAAAAggAEAAEAAAwAAgAAGAABAAAMAAIAABgAAAAEMAAAAAhgAAAAEMAAAAAhgAAAAEMAAAAAggAEAAEAAAwAAIIABAABAAAMAAIAABgAAAAEMAAAAAhgAAAAEMAAAAAhgAAAAEMAAAAAIYAAAABDAAAAAIIABAABAAAMAAIAABgAAAAEMAAAAAhgAAAAEMAAAAAhgAAAABDAAAAAIYAAAABDAAAAAIIABAABAAAMAAIAABgAAAAEMAAAAAhgAAAAEMAAAAAIYAAAABDAAAAAIYAAAABDAAAAAIIABAABAAAMAAIAABgAAAAEMAAAAAhgAAAABDAAAAAIYAAAABDAAAAAIYAAAABDAAAAAIIABAABAAAMAAIAABgAAAAEMAACAAAYAAAABDAAAAAIYAAAABDAAAAAIYAAAABDAAAAAIIABAABAAAMAAIAABgAAQAADAACAAAYAAAABDAAAAAIYAAAABDAAAAAIYAAAABDAAAAAIIABAABAAAMAACCAAQAAQAADAACAAAYAAAABDAAAAAIYAAAABDAAAAAIYAAAABDAAAAAIIABAAAQwAAAACCAAQAAQAADAACAAAYAAAABDAAAAAIYAAAABDAAAAAIYAAAABDAAAAACGAAAAAQwAAAACCAAQAAQAADAACAAAYAAAABDAAAAAIYAAAABDAAAAAIYAAAAAQwAAAACGAAAAAQwAAAACCAAQAAQAADAACAAAYAAAABDAAAAAIYAAAAAQwAAAACGAAAAAQwAAAACGAAAAAQwAAAACCAAQAAQAADAACAAAYAAAABDAAAgAAGAAAAAQwAAAACGAAAAAQwAAAACGAAAAAQwAAAACCAAQAAQAADAACAAAYAAEAAAwAAgAAGAAAAAQwAAAACGAAAAAQwAAAACGAAAAAQwAAAACCAAQAAQAADAAAggAEAAEAAAwAAgAAGAAAAAQwAAAACGAAAAAQwAAAACGAAAAAQwAAAACCAAQAAEMAAAAAggAEAAEAAAwAAgAAGAAAAAQwAAAACGAAAAAQwAAAACGAAAAAQwAAAAAhgAAAAEMAAAAAggAEAAEAAAwAAgAAGAAAAAQwAAAACGAAAAAQwAAAACGAAAAAEMAAAAAhgAAAAEMAAAAAggAEAAEAAAwAAgAAGAAAAAQwAAAACGAAAAAQwAAAAAhgAAAAEMAAAAAhgAAAAEMAAAAAggAEAAEAAAwAAgAAGAAAAAQwAAAACGAAAAAEMAAAAAhgAAAAEMAAAAAhgAAAAEMAAAAAggAEAAEAAAwAAgAAGAABAAJsEAAAACGAAAAAQwAAAACCAAQAAQAADAACAAAYAAAABDAAAAAIYAAAABDAAAAACGAAAAAQwAAAACGAAAAAQwAAAACCAAQAAQAADAACAAAYAAAABDAAAAAIYAAAAAQwAAAACGAAAAAQwAAAACGAAAAAQwAAAACCAAQAAQAADAACAAAYAAAABDAAAgAAGAAAAAQwAAAACGAAAAAQwAAAACGAAAAAQwAAAACCAAQAAQAADAACAAAYAAEAAAwAAgAAGAAAAAQwAAAACGAAAAAQwAAAACGAAAAAQwAAAACCAAQAAQAADAAAggAEAAEAAAwAAgAAGAAAAAQwAAAACGAAAAAQwAAAACGAAAAAQwAAAACCAAQAAEMAAAAAggAEAAEAAAwAAgAAGAAAAAQwAAAACGAAAAAQwAAAACGAAAAAQwAAAAAhgAAAAEMAAAAAggAEAAEAAAwAAgAAGAAAAAQwAAAACGAAAAAQwAAAACGAAAAAEMAAAAAhgAAAAEMAAAAAggAEAAEAAAwAAgAAGAAAAAQwAAAACGAAAAAQwAAAAAhgAAAAEMAAAAAhgAAAAEMAAAAAggAEAAEAAAwAAgAAGAAAAAQwAAIAABgAAAAEMAAAAAhgAAAAEMAAAAAhgAAAAEMAAAAAggAEAAEAAAwAAgAAGAABAAAMAAIAABgAAAAEMAAAAAhgAAAAEMAAAAAhgAAAAEMAAAAAggAEAAEAAAwAAIIABAABAAAMAAIAABgAAAAEMAAAAAhgAAAAEMAAAAAhgAAAAEMAAAAAggAEAABDAAAAAIIABAABAAAMAAIAABgAAAAEMAAAAAhgAAAAEMAAAAAhgAAAAEMAAAAAIYAAAABDAAAAAIIABAABAAAMAAIAABgAAAAEMAAAAAhgAAAAEMAAAAAhgAAAABDAAAAAIYAAAABDAAAAAIIABAABAAAMAAIAABgAAAAEMAAAAAhgAAAAEMAAAAAIYAAAABDAAAAAIYAAAABDAAAAAIIABAABAAAMAAIAABgAAAAEMAAAAAhgAAAABDAAAAAIYAAAABDAAAAAIYAAAABDAAAAAIIABAABAAAMAAIAABgAAAAEMAACAAAYAAAABDAAAAAIYAAAABDAAAAAIYAAAABDAAAAAIIABAABAAAMAAIAABgAAQAADAACAAAYAAAABDAAAAAIYAAAABDAAAAAIYAAAABDAAAAAIIABAAAQwAAAACCAAQAAQAADAACAAAYAAAABDAAAAAIYAAAABDAAAAAIYAAAABDAAAAACGAAAAAQwAAAACCAAQAAQAADAACAAAYAAAABDAAAAAIYAAAABDAAAAAIYAAAAAQwAAAACGAAAAAQwAAAACCAAQAAQAADAACAAAYAAAABDAAAAAIYAAAABDAAAAACGAAAAAQwAAAACGAAAAAQwAAAACCAAQAAQAADAACAAAYAAAABDAAAAAIYAAAAAQwAAAACGAAAAAQwAAAACGAAAAAQwAAAACCAAQAAQAADAACAAAYAAAABDAAAgAAGAAAAAQwAAAACGAAAAAQwAAAACGAAAAAQwAAAACCAAQAAQAADAACAAAYAAEAAAwAAgAAGAAAAAQwAAAACGAAAAAQwAAAACGAAAAAQwAAAACCAAQAAQAADAAAggAEAAEAAAwAAgAAGAAAAAQwAAAACGAAAAAQwAAAACGAAAAAQwAAAACCAAQAAEMAAAAAggAEAAEAAAwAAgAAGAAAAAQwAAAACGAAAAAQwAAAACGAAAAAEsEkAAACAAAYAAAABDAAAAAIYAAAABDAAAAAIYAAAABDAAAAAIIABAABAAAMAACCAAQAAQAADAACAAAYAAAABDAAAAAIYAAAABDAAAAAIYAAAABDAAAAAIIABAAAQwAAAACCAAQAAQAADAACAAAYAAAABDAAAAAIYAAAABDAAAAAIYAAAABDAAAAACGAAAAAQwAAAACCAAQAAQAADAACAAAYAAAABDAAAAAIYAAAABDAAAAAIYAAAAAQwAAAACGAAAAAQwAAAACCAAQAAQAADAACAAAYAAAABDAAAAAIYAAAABDAAAAACGAAAAAQwAAAACGAAAAAQwAAAACCAAQAAQAADAACAAAYAAAABDAAAAAIYAAAAAQwAAAACGAAAAAQwAAAACGAAAAAQwAAAACCAAQAAQAADAACAAAYAAAABDAAAgAAGAAAAAQwAAAACGAAAAAQwAAAACGAAAAAQwAAAACCAAQAAQAADAACAAAYAAEAAAwAAgAAGAAAAAQwAAAACGAAAAAQwAAAACGAAAAAQwAAAACCAAQAAQAADAAAggAEAAEAAAwAAgAAGAAAAAQwAAAACGAAAAAQwAAAACGAAAAAQwAAAAAhgAAAAEMAAAAAggAEAAEAAAwAAgAAGAAAAAQwAAAACGAAAAAQwAAAACGAAAAAEMAAAAAhgAAAAEMAAAAAggAEAAEAAAwAAgAAGAAAAAQwAAAACGAAAAAQwAAAAAhgAAAAEMAAAAAhgAAAAEMAAAAAggAEAAEAAAwAAQEv6/9IyDdyKizPFAAAAAElFTkSuQmCC" alt="Test failure screenshot"
+       onclick="openShot(this.src)" title="Click to enlarge"/>
+</div>
+    
+<div class="video-wrap">
+  <div class="video-label">Proof of Concept — Screen Recording</div>
+  <video class="poc-video" controls preload="metadata"
+         src="videos-embed/test_qa14_no_cookie_with_excessive_lifetime.webm" type="video/webm">
+    Your browser does not support embedded video.
+  </video>
+  <div><a class="video-cta" href="videos-embed/test_qa14_no_cookie_with_excessive_lifetime.webm" download>⬇ Download .webm</a></div>
+</div>
+    
+<button class="err-toggle" onclick="toggleErr('err-1')">
+  <span>▶ Show error details</span>
+  <span style="font-size:11px;color:var(--muted)">AssertionError / Traceback</span>
+</button>
+<div class="err-body" id="err-1">
+  <pre style="margin-top:8px"><strong style="color:var(--c-critical)">           ^^^^^^^^^^^^
+E   playwright._impl._errors.TimeoutError: Page.goto: Timeout 15000ms exceeded.
+E   Call log:
+E     - navigating to &quot;https://dev.prowhats.com/en&quot;, waiting until &quot;domcontentloaded&quot;</strong>
+
+tests/test_qa_comprehensive.py:2823: in test_qa14_no_cookie_with_excessive_lifetime
+    cookies = self._navigate_and_collect(page, BASE_URL)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_qa_comprehensive.py:2783: in _navigate_and_collect
+    page.goto(url, wait_until=&quot;domcontentloaded&quot;, timeout=15000)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py:18793: in goto
+    self._sync(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/page.py:600: in goto
+    return await self._main_frame.goto(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/frame.py:217: in goto
+    await self._channel.goto(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:410: in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:394: in finish
+    raise e from None
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:353: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/utils/zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+E   playwright._impl._errors.TimeoutError: Page.goto: Timeout 15000ms exceeded.
+E   Call log:
+E     - navigating to &quot;https://dev.prowhats.com/en&quot;, waiting until &quot;domcontentloaded&quot;</pre>
+</div>
+    
+    <div style="margin-top:16px"></div>
+    <div class="env-strip">
+      <span><b>Browser:</b> Chromium</span>
+      <span><b>Viewport:</b> 1280x720</span>
+      <span><b>Env:</b> Staging</span>
+      <span><b>Spec:</b> <a href="" target="_blank">View page</a></span>
+    </div>
+  </div>
+</div>
 </div>
 
 <!-- Summary Table -->
@@ -684,11 +818,11 @@ tr:hover td{background:#1c2333}
   <tbody>
     <tr>
       <td><strong>qa14_cookies</strong></td>
-      <td><span class="badge PASS">PASSED</span></td>
-      <td style="color:var(--c-pass)">3</td>
-      <td style="color:var(--c-critical)">0</td>
+      <td><span class="badge FAIL">FAILED</span></td>
+      <td style="color:var(--c-pass)">2</td>
+      <td style="color:var(--c-critical)">1</td>
       <td>3</td>
-      <td><span style="color:var(--muted)">—</span></td>
+      <td><a href="#QA-14 -001" class="badge CRITICAL">QA-14 -001</a></td>
     </tr>
   </tbody>
 </table>
@@ -701,8 +835,8 @@ tr:hover td{background:#1c2333}
 <div class="filter-bar test-filter-bar">
   <span class="filter-lbl">Show:</span>
   <button class="fbtn active" data-test-filter="all">All (3)</button>
-  <button class="fbtn fbtn-pass" data-test-filter="passed">✅ Passed (3)</button>
-  <button class="fbtn fbtn-fail" data-test-filter="failed">❌ Failed (0)</button>
+  <button class="fbtn fbtn-pass" data-test-filter="passed">✅ Passed (2)</button>
+  <button class="fbtn fbtn-fail" data-test-filter="failed">❌ Failed (1)</button>
   <input type="text" class="fbtn-search" placeholder="🔍 Search by test name..." data-search="">
   <button class="fbtn-action" data-action="expand-all">⬇ Expand all</button>
   <button class="fbtn-action" data-action="collapse-all">⬆ Collapse all</button>
@@ -711,7 +845,7 @@ tr:hover td{background:#1c2333}
 
 <div class="spec-blk">
   <div class="spec-blk-hdr" onclick="toggleSpec('spec-detail-0')">
-    <span class="spec-blk-title">✅ <code>qa14_cookies</code> — <span style='color:var(--c-pass)'>3 passed</span> · <span style='color:var(--c-critical)'>0 failed</span> · 3 total</span>
+    <span class="spec-blk-title">❌ <code>qa14_cookies</code> — <span style='color:var(--c-pass)'>2 passed</span> · <span style='color:var(--c-critical)'>1 failed</span> · 3 total</span>
     <span class="spec-blk-toggle">▶ Show tests</span>
   </div>
   <div class="spec-blk-body" id="spec-detail-0">
@@ -725,10 +859,10 @@ tr:hover td{background:#1c2333}
     <span class="t-chip pass">✅ PASSED</span>
     <span class="trow-name">test_qa14_session_cookies_have_secure_flag</span>
     <span class="trow-params">BASE_URL</span>
-    <span class="trow-dur">4.69s</span>
+    <span class="trow-dur">9.00s</span>
   </summary>
   <div class="trow-details">
-    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Cookies sent over HTTPS must have the Secure flag.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">4.69s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa14_session_cookies_have_secure_flag</code></span></div>
+    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Cookies sent over HTTPS must have the Secure flag.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">9.00s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa14_session_cookies_have_secure_flag</code></span></div>
   </div>
 </details>
 
@@ -737,22 +871,22 @@ tr:hover td{background:#1c2333}
     <span class="t-chip pass">✅ PASSED</span>
     <span class="trow-name">test_qa14_cookies_have_samesite</span>
     <span class="trow-params">BASE_URL</span>
-    <span class="trow-dur">4.73s</span>
+    <span class="trow-dur">4.63s</span>
   </summary>
   <div class="trow-details">
-    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Cookies must declare a SameSite policy (None/Lax/Strict).</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">4.73s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa14_cookies_have_samesite</code></span></div>
+    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Cookies must declare a SameSite policy (None/Lax/Strict).</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">4.63s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa14_cookies_have_samesite</code></span></div>
   </div>
 </details>
 
-<details class="trow pass">
+<details class="trow fail">
   <summary>
-    <span class="t-chip pass">✅ PASSED</span>
+    <span class="t-chip fail">❌ FAILED</span>
     <span class="trow-name">test_qa14_no_cookie_with_excessive_lifetime</span>
     <span class="trow-params">BASE_URL</span>
-    <span class="trow-dur">4.60s</span>
+    <span class="trow-dur">—</span>
   </summary>
   <div class="trow-details">
-    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Cookies should not persist &gt;1 year — privacy + breach exposure.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">4.60s</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa14_no_cookie_with_excessive_lifetime</code></span></div>
+    <div class="td-row"><span class="td-lbl">What this test checks:</span><span class="td-val">Cookies should not persist &gt;1 year — privacy + breach exposure.</span></div><div class="td-row"><span class="td-lbl">Test data used:</span><span class="td-val td-data">BASE_URL</span></div><div class="td-row"><span class="td-lbl">Duration:</span><span class="td-val">—</span></div><div class="td-row"><span class="td-lbl">Test function:</span><span class="td-val"><code>test_qa14_no_cookie_with_excessive_lifetime</code></span></div><div class="td-row"><span class="td-lbl exp">Expected:</span><span class="td-val">Cookies should not persist &gt;1 year — privacy + breach exposure.</span></div><div class="td-row"><span class="td-lbl act">What happened:</span><span class="td-val">The test could not load the page within 15000ms — the server is too slow or unreachable.</span></div><div class="td-row"><span class="td-lbl">Bug ticket:</span><span class="td-val"><a href="#QA-14 -001">QA-14 -001</a> — see full details below</span></div>
   </div>
 </details>
   </div>
